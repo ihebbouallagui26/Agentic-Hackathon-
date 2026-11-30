@@ -1,0 +1,6 @@
+@prefix ns1: <https://afi.nat.tn/ontologie#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns1:Lot skos:altLabel "blasa"@aeb-Latn ;
+    ns1:libelleAppris "blasa"@aeb-Latn .
+

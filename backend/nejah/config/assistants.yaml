@@ -1,0 +1,35 @@
+# Registre des assistants de Nejah.
+# Ajouter un assistant = ajouter une entrée ici, sans modifier le code.
+# Les mots-clés sont un premier aiguillage ; la compréhension sémantique viendra à l'étape RAG.
+
+agent:
+  nom: Nejah
+  role: >
+    Assistant IA interne de l'Agence Foncière Industrielle (AFI) pour le cycle de vie
+    des marchés publics, conformément au décret n° 2014-1039 tel que modifié.
+  perimetre_refus:
+    fr: "Je suis Nejah, l'assistant de l'AFI pour les marchés publics. Cette question sort de mon domaine : je peux vous aider sur la passation, le suivi d'exécution ou le pilotage des marchés."
+    ar: "أنا نجاح، مساعد الوكالة العقارية الصناعية في مجال الصفقات العمومية. هذا السؤال خارج مجال اختصاصي: يمكنني مساعدتك في إبرام الصفقات أو متابعة تنفيذها أو قيادتها."
+    en: "I am Nejah, AFI's public procurement assistant. This question is outside my scope: I can help with procurement, contract execution follow-up or portfolio steering."
+
+assistants:
+  - id: passation
+    nom: Assistant Passation des marchés
+    description: Programmation, choix de la procédure, préparation des dossiers, ouverture et évaluation des offres.
+    actif: true
+    mots_cles: [passation, appel d'offres, consultation, procédure, seuil, cahier des charges, dossier, ouverture, évaluation, offre, commission, acquérir, acheter, plan prévisionnel, طلب عروض, استشارة, كراس الشروط, إبرام]
+    outils: [verifier_procedure, seuils_par_unite, verifier_dossier, comparer_offres, lister_delais, calculer_echeance]
+
+  - id: execution
+    nom: Assistant Suivi de l'exécution
+    description: Ordres de service, délais contractuels, avancement physique et financier, décomptes, pénalités, réceptions.
+    actif: true
+    mots_cles: [exécution, ordre de service, délai, retard, avancement, décompte, pénalité, avenant, réception, garantie, caution, règlement définitif, تنفيذ, غرامات, تأخير, اذن بالشروع]
+    outils: [calculer_echeance, calculer_penalites, analyser_avancement, detail_marche]
+
+  - id: direction_generale
+    nom: Assistant Direction Générale
+    description: Vue consolidée du portefeuille, indicateurs, marchés critiques, synthèses et aide à la décision.
+    actif: true
+    mots_cles: [tableau de bord, synthèse, critique, indicateur, portefeuille, direction générale, risque, consolidé, لوحة القيادة, الإدارة العامة]
+    outils: [tableau_de_bord, marches_critiques, rechercher_marches, detail_marche]

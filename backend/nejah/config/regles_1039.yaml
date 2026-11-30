@@ -1,0 +1,203 @@
+# Référentiel des règles déterministes de Nejah.
+# Source : décret n° 2014-1039 du 13 mars 2014 tel que modifié (notamment décret n° 2018-416),
+# d'après le cahier des charges « CC_AFI_assistant AI vérifiée » (13/11/2026).
+# Toute valeur marquée a_verifier: true doit être confirmée sur la version consolidée publiée au JORT
+# et validée par l'administrateur juridique de l'AFI avant usage en production.
+#
+# Catégories de délais (annexe 2 du CC) :
+#   reglementaire : fixé par un texte  |  contractuel : marché / CCAG / OS / avenant
+#   interne_afi   : note de la DG       |  indicatif   : paramètre d'alerte, sans valeur juridique
+
+version_referentiel: "2026-11-28"
+texte_de_base: "Décret n° 2014-1039 du 13 mars 2014, modifié notamment par le décret n° 2018-416 du 11 mai 2018"
+
+# --- Article 50 : fourchettes de la procédure simplifiée (valeur estimée TTC, en dinars) ---
+seuils_procedure_simplifiee:
+  article: "Art. 50"
+  a_verifier: true
+  note: "Bornes considérées incluses ; à confirmer sur la version consolidée."
+  categories:
+    travaux:                 {libelle: "Travaux",                                              min: 200000, max: 500000}
+    etudes_informatique:     {libelle: "Études dans le secteur informatique et TIC",          min: 100000, max: 200000}
+    fournitures_informatique: {libelle: "Fournitures de biens ou services informatiques et TIC", min: 100000, max: 200000}
+    fournitures_autres:      {libelle: "Fournitures de biens ou services (autres secteurs)",   min: 100000, max: 300000}
+    etudes_autres:           {libelle: "Études (autres secteurs)",                             min: 50000,  max: 100000}
+
+# --- Délais ---
+# unite : calendaires | ouvrables ; sens : apres (échéance après l'événement) | avant (date limite avant l'événement)
+delais:
+  invitation_commission_achats_specifique:
+    libelle: "Invitation des membres de la commission d'achats spécifique avant l'ouverture"
+    categorie: reglementaire
+    source: "Art. 51"
+    declencheur: "Date d'ouverture des offres"
+    duree: 3
+    unite: ouvrables
+    sens: avant
+    actif: true
+
+  convocation_commission_ouverture:
+    libelle: "Convocation des membres de la commission d'ouverture des offres"
+    categorie: reglementaire
+    source: "Art. 58"
+    declencheur: "Date d'ouverture des offres"
+    duree: 3
+    unite: calendaires
+    sens: avant
+    actif: true
+    a_verifier: true
+    note: "Le texte indique « trois jours » : nature calendaire à confirmer."
+
+  avis_commission_controle:
+    libelle: "Avis de la commission de contrôle sur le rapport d'évaluation"
+    categorie: reglementaire
+    source: "Art. 72"
+    declencheur: "Réception d'un dossier complet (complétude constatée par un agent habilité)"
+    duree: 20
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  constatation_decompte_travaux:
+    libelle: "Constatation et acceptation des décomptes provisoires de travaux"
+    categorie: reglementaire
+    source: "Art. 101"
+    declencheur: "Dépôt du décompte"
+    duree: 8
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  constatation_fournitures_services:
+    libelle: "Constatation des prestations de fournitures et services"
+    categorie: reglementaire
+    source: "Art. 101"
+    declencheur: "Livraison"
+    duree: 15
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  notification_motifs_non_paiement:
+    libelle: "Notification des motifs empêchant l'acompte ou le paiement pour solde"
+    categorie: reglementaire
+    source: "Art. 102"
+    declencheur: "Constatation"
+    duree: 15
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  mandatement:
+    libelle: "Mandatement / émission de l'acte équivalent"
+    categorie: reglementaire
+    source: "Art. 103"
+    declencheur: "Constatation des droits ou régularisation du dossier"
+    duree: 30
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+    note: "45 jours dans le cas particulier prévu par le texte."
+
+  paiement_comptable:
+    libelle: "Paiement par le comptable public ou l'agent habilité"
+    categorie: reglementaire
+    source: "Art. 103"
+    declencheur: "Réception de l'ordre de paiement avec toutes les pièces justificatives"
+    duree: 15
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  soumission_reglement_definitif:
+    libelle: "Soumission du règlement définitif à la commission de contrôle compétente"
+    categorie: reglementaire
+    source: "Art. 104"
+    declencheur: "Réception définitive"
+    duree: 90
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  examen_reglement_definitif:
+    libelle: "Examen du règlement définitif par la commission"
+    categorie: reglementaire
+    source: "Art. 104"
+    declencheur: "Réception de toutes les pièces et éclaircissements requis"
+    duree: 20
+    unite: calendaires
+    sens: apres
+    actif: true
+    a_verifier: true
+
+  validite_offres_j60:
+    libelle: "Validité des offres : jalon J60"
+    categorie: indicatif
+    source: "Tableau de suivi AFI (jalons J60/J90/J120)"
+    declencheur: "Lendemain de la date limite de réception des offres (colonne « Date limite (+1) » du suivi AFI)"
+    duree: 60
+    unite: calendaires
+    sens: apres
+    actif: true
+
+  validite_offres_j90:
+    libelle: "Validité des offres : jalon J90"
+    categorie: indicatif
+    source: "Tableau de suivi AFI (jalons J60/J90/J120)"
+    declencheur: "Lendemain de la date limite de réception des offres (colonne « Date limite (+1) » du suivi AFI)"
+    duree: 90
+    unite: calendaires
+    sens: apres
+    actif: true
+
+  validite_offres_j120:
+    libelle: "Date limite de validité des offres (J120)"
+    categorie: contractuel
+    source: "Cahier des charges de la consultation (durée de validité des offres)"
+    declencheur: "Lendemain de la date limite de réception des offres (colonne « Date limite (+1) » du suivi AFI)"
+    duree: 120
+    unite: calendaires
+    sens: apres
+    actif: true
+    note: "La durée de validité est celle fixée par le cahier des charges de chaque consultation."
+
+  rapport_evaluation_interne:
+    libelle: "Établissement / transmission du rapport d'évaluation"
+    categorie: interne_afi
+    source: "Note de la Direction générale (référence et date à fournir)"
+    declencheur: "Réception ou transfert du dossier complet par le secrétariat"
+    duree: 15
+    unite: ouvrables
+    sens: apres
+    actif: false
+    note: "Inactif tant que la note DG n'est pas versée et validée (annexe 3 du CC). Ce n'est pas un délai du décret."
+
+# --- Pénalités de retard (note AFI « غرامات التأخير ») ---
+penalites:
+  source: "Clauses du marché / CCAG applicable ; note AFI sur les pénalités de retard"
+  categorie: contractuel
+  taux_usuels: ["1/400", "1/600", "1/1000"]
+  plafond_pourcentage: 5
+  base: "Montant du marché hors TVA, par jour de retard ; plafond calculé sur le montant final hors TVA"
+
+# --- Analyse avancement / délai (paramètres de pilotage, sans valeur juridique) ---
+alertes_procedure:
+  categorie: indicatif
+  source: "Tableau de suivi AFI (pratique interne, à valider par la DG)"
+  vigilance_validite_jours: 45        # colonne « J120 (-45j) » du suivi AFI
+  depouillement_jours: 15             # colonne « 15 jours de dépouillement » du suivi AFI
+  attente_signature_vigilance_jours: 15
+  attente_signature_critique_jours: 30
+
+alertes_avancement:
+  categorie: indicatif
+  source: "Paramètres de pilotage AFI (à valider)"
+  ecart_vigilance_points: 10
+  ecart_critique_points: 20

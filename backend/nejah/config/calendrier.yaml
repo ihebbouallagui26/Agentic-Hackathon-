@@ -1,0 +1,21 @@
+# Calendrier utilisé pour les délais en jours ouvrables.
+# À VALIDER par l'AFI avec le calendrier officiel : tant que valide: false,
+# chaque calcul en jours ouvrables est signalé comme « calendrier non validé ».
+valide: false
+
+# 0 = lundi ... 5 = samedi, 6 = dimanche
+jours_non_ouvrables: [5, 6]
+
+# Fêtes nationales à date fixe (MM-JJ)
+feries_fixes:
+  - "01-01"   # Nouvel an
+  - "03-20"   # Fête de l'indépendance
+  - "04-09"   # Journée des martyrs
+  - "05-01"   # Fête du travail
+  - "07-25"   # Fête de la République
+  - "08-13"   # Fête de la femme
+  - "10-15"   # Fête de l'évacuation
+  - "12-17"   # Fête de la révolution
+
+# Fêtes religieuses (dates variables) : à compléter chaque année depuis le calendrier officiel (AAAA-MM-JJ)
+feries_variables: []

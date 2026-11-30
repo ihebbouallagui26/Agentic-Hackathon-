@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dalila — Espace AFI</title>
+<link rel="icon" href="/static/img/dalila.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1424; --navy-2: #111D31; --navy-3: #1A2A44; --side-tx: #AEBDD0; --side-tx2: #6F829A;
+  --bg: #F3F6FA; --card: #FFFFFF; --tx: #0F1F33; --tx2: #4A5B70; --tx3: #8393A7; --line: #E3E9F1; --line-2: #D3DCE7;
+  --blue: #1F7AD1; --cyan: #0FB3E0; --green: #12A15A; --orange: #EE5A24; --yellow: #F2B705; --red: #D93B3B; --violet: #7C5CFF;
+  --green-bg: #E8F7EF; --orange-bg: #FFF1EA; --red-bg: #FDECEC; --blue-bg: #EAF3FC; --yellow-bg: #FFF8E1; --violet-bg: #F1EDFF;
+  --grad: linear-gradient(135deg, #22C3EE 0%, #2F7FD0 55%, #1F5FA6 100%);
+  --r: 16px; --shadow: 0 1px 2px rgba(15,31,51,.04), 0 8px 24px rgba(15,31,51,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #070D18; --card: #0E1828; --tx: #EAF1F8; --tx2: #AEBDD0; --tx3: #7A8CA3; --line: #1C2B42; --line-2: #26385A;
+    --green-bg: rgba(18,161,90,.14); --orange-bg: rgba(238,90,36,.14); --red-bg: rgba(217,59,59,.15); --blue-bg: rgba(31,122,209,.16);
+    --yellow-bg: rgba(242,183,5,.13); --violet-bg: rgba(124,92,255,.16); --shadow: 0 8px 24px rgba(0,0,0,.35); }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* l'attribut hidden doit toujours l'emporter (connexion, compteurs) */
+html, body { margin: 0; height: 100%; }
+body { font-family: "Inter", system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--tx); -webkit-font-smoothing: antialiased; }
+[dir="rtl"], .ar { font-family: "Noto Kufi Arabic", "Inter", sans-serif; }
+svg { width: 18px; height: 18px; flex: 0 0 auto; }
+button, input, select, textarea { font: inherit; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ---------- mise en page */
+.app { display: grid; grid-template-columns: 264px 1fr; min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 18px 14px; background: var(--navy); color: var(--side-tx);
+  background-image: radial-gradient(90% 40% at 0% 0%, rgba(34,195,238,.12), transparent 60%); }
+.nav-t { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--side-tx2); padding: 14px 10px 6px; }
+.nav button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; margin: 2px 0; border: 0; border-radius: 11px; background: none;
+  color: var(--side-tx); font-size: 13.5px; font-weight: 500; text-align: start; cursor: pointer; transition: background .15s, color .15s; }
+.nav button:hover { background: rgba(255,255,255,.05); color: #fff; }
+.nav button.on { background: rgba(34,195,238,.14); color: #fff; box-shadow: inset 3px 0 0 #22C3EE; }
+.nav button.on svg { color: #22C3EE; }
+.nav .count { margin-inline-start: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--orange); color: #fff; text-align: center; }
+.side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.side-foot a, .side-foot button { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 11px; color: var(--side-tx); text-decoration: none; font-size: 13px;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); cursor: pointer; }
+.side-foot a:hover, .side-foot button:hover { color: #fff; background: rgba(255,255,255,.07); }
+main { min-width: 0; padding: 26px 34px 60px; }
+.side { overflow-y: auto; }
+.agent { margin: 2px 0 6px; }
+.agent-h { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 1px solid rgba(255,255,255,.07); border-radius: 13px;
+  background: rgba(255,255,255,.03); color: var(--side-tx); text-align: start; cursor: pointer; transition: background .15s, border-color .15s; }
+.agent-h:hover { background: rgba(255,255,255,.06); color: #fff; }
+.agent-h.open { border-color: rgba(34,195,238,.25); background: rgba(34,195,238,.06); }
+.agent-ava { flex: none; width: 32px; height: 32px; border-radius: 50%; padding: 2px; background: var(--grad); }
+.agent-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--navy); display: block; }
+.agent-n { flex: 1; min-width: 0; } .agent-n b { display: block; color: #fff; font-size: 14px; } .agent-n small { font-size: 11.5px; color: var(--side-tx2); }
+.agent-h .count { min-width: 22px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--orange); color: #fff; text-align: center; }
+.agent-h .chev { width: 16px; height: 16px; color: var(--side-tx2); transition: transform .2s; }
+.agent-h.open .chev { transform: rotate(90deg); color: #22C3EE; }
+[dir="rtl"] .agent-h:not(.open) .chev { transform: rotate(180deg); }
+.agent-b { padding: 4px 0 2px 10px; margin-inline-start: 6px; border-inline-start: 1px solid rgba(255,255,255,.07); animation: fade .25s ease; }
+.agent-b .nav-t { padding-top: 10px; }
+.reg-sum { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; font-size: 14px; color: var(--tx2); }
+.reg-sum b { font-size: 20px; color: var(--tx); margin-inline-end: 4px; } .reg-sum .t-red b { color: var(--red); } .reg-sum .t-yellow b { color: #B98900; }
+.reg-al { margin-top: 6px; font-size: 12px; color: var(--tx2); max-width: 300px; } .reg-al summary { cursor: pointer; color: var(--blue); font-weight: 600; }
+.reg-al p { margin: 6px 0 0; line-height: 1.45; }
+.page-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.page-h h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.page-h p { margin: 6px 0 0; color: var(--tx2); font-size: 14px; max-width: 720px; line-height: 1.5; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; border: 1px solid transparent; background: var(--grad); color: #fff;
+  font-weight: 600; font-size: 13.5px; cursor: pointer; text-decoration: none; box-shadow: 0 6px 16px rgba(47,127,208,.28); transition: transform .15s, opacity .15s; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); } .btn:disabled { opacity: .6; cursor: progress; transform: none; }
+.btn.ghost { background: var(--card); color: var(--tx); border-color: var(--line-2); box-shadow: none; }
+.btn.danger { background: var(--red-bg); color: var(--red); box-shadow: none; border-color: transparent; }
+.btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+.spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: sp 1s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+/* ---------- cartes */
+.grid { display: grid; gap: 16px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g21 { grid-template-columns: 2fr 1fr; } .g12 { grid-template-columns: 1fr 2fr; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+.card h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+.card h2 svg { color: var(--blue); }
+.card .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--tx3); line-height: 1.45; }
+.sec-gap { margin-top: 16px; }
+.kpi { position: relative; overflow: hidden; }
+.kpi .k-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; margin-bottom: 14px; }
+.kpi .k-v { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.kpi .k-v small { font-size: 15px; font-weight: 700; color: var(--tx3); margin-inline-start: 3px; }
+.kpi .k-l { margin-top: 6px; font-size: 13.5px; font-weight: 600; }
+.kpi .k-h { margin-top: 3px; font-size: 12px; color: var(--tx3); line-height: 1.4; }
+.t-blue { background: var(--blue-bg); color: var(--blue); } .t-green { background: var(--green-bg); color: var(--green); }
+.t-orange { background: var(--orange-bg); color: var(--orange); } .t-violet { background: var(--violet-bg); color: var(--violet); }
+.t-yellow { background: var(--yellow-bg); color: #B98900; } .t-red { background: var(--red-bg); color: var(--red); }
+
+/* anneau de score */
+.ring { position: relative; width: 132px; height: 132px; flex: 0 0 auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .r-v { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring .r-v b { font-size: 30px; font-weight: 800; line-height: 1; } .ring .r-v small { display: block; font-size: 11px; color: var(--tx3); margin-top: 4px; font-weight: 600; }
+.score-box { display: flex; align-items: center; gap: 22px; }
+.verdict-t { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
+.verdict-p { margin: 0; color: var(--tx2); font-size: 13.5px; line-height: 1.5; }
+
+/* barres */
+.bars { display: flex; flex-direction: column; gap: 11px; }
+.bar-r { display: grid; grid-template-columns: minmax(150px, 40%) 1fr 56px; align-items: center; gap: 12px; font-size: 13px; }
+.bar-r .b-l { font-weight: 600; line-height: 1.3; }
+.bar-r .b-l small { display: block; font-weight: 500; color: var(--tx3); font-size: 11.5px; }
+.track { height: 10px; border-radius: 999px; background: var(--bg); overflow: hidden; border: 1px solid var(--line); }
+.fill { height: 100%; border-radius: 999px; background: var(--grad); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+.fill.green { background: linear-gradient(90deg, #12A15A, #3CCB7F); } .fill.orange { background: linear-gradient(90deg, #EE5A24, #FF9A62); }
+.bar-r .b-v { text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* critères qualité */
+.crit { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
+.crit:first-child { border-top: 0; padding-top: 2px; }
+.crit .c-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; }
+.crit b { display: block; font-size: 14px; } .crit span { font-size: 12.5px; color: var(--tx3); }
+.pct { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pct.ok { color: var(--green); } .pct.mid { color: #C98A00; } .pct.bad { color: var(--red); }
+
+/* badges, puces */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.badge svg { width: 12px; height: 12px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg); border: 1px solid var(--line); color: var(--tx2); }
+.tag b { color: var(--tx); margin-inline-start: 4px; }
+.tag.word { background: var(--orange-bg); color: var(--orange); border-color: transparent; }
+
+/* listes */
+.list { display: flex; flex-direction: column; }
+.li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.li:first-child { border-top: 0; }
+.li .q { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+.li .m { font-size: 12px; color: var(--tx3); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 26px 10px; text-align: center; color: var(--tx3); font-size: 13px; }
+.empty .e-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--green-bg); color: var(--green); }
+
+/* journal d'apprentissage */
+.learn { padding: 14px 0; border-top: 1px solid var(--line); }
+.learn:first-child { border-top: 0; padding-top: 2px; }
+.learn-h { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.learn-h .w { font-weight: 700; font-size: 14.5px; }
+.learn-h .arrow { color: var(--tx3); }
+.learn-h .sp { flex: 1; }
+.learn details { margin-top: 8px; font-size: 12.5px; color: var(--tx2); }
+.learn summary { cursor: pointer; color: var(--tx3); font-weight: 600; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 14px; margin-top: 8px; }
+.checks span { display: flex; gap: 6px; align-items: center; }
+.ok-i { color: var(--green); } .ko-i { color: var(--red); }
+.prog { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--tx3); }
+.prog .track { width: 90px; height: 7px; }
+
+/* table simple */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: start; font-size: 11.5px; font-weight: 700; color: var(--tx3); text-transform: uppercase; letter-spacing: .05em; padding: 0 10px 10px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl-wrap { overflow-x: auto; }
+
+/* historique */
+.hist { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 10px; }
+.hist .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.hist .colbar { width: 100%; max-width: 46px; border-radius: 10px 10px 4px 4px; background: var(--grad); position: relative; }
+.hist .colbar.warn { background: linear-gradient(180deg, #FF9A62, #EE5A24); }
+.hist .cv { font-size: 12px; font-weight: 800; }
+.hist .cl { font-size: 10.5px; color: var(--tx3); text-align: center; line-height: 1.25; height: 26px; overflow: hidden; }
+
+/* santé */
+.health { display: flex; flex-direction: column; gap: 10px; }
+.h-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.h-row .h-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; }
+.h-row b { display: block; font-size: 13.5px; } .h-row span { font-size: 12px; color: var(--tx3); }
+.h-row .badge { margin-inline-start: auto; }
+.todo { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); cursor: pointer; text-align: start; width: 100%;
+  color: var(--tx); transition: border-color .15s, transform .15s; }
+.todo:hover { border-color: var(--blue); transform: translateY(-1px); }
+.todo b { font-size: 20px; font-weight: 800; min-width: 34px; }
+.todo span { font-size: 13px; color: var(--tx2); flex: 1; }
+
+/* connexion */
+.login { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; z-index: 50;
+  background: radial-gradient(60% 60% at 80% 10%, rgba(34,195,238,.18), transparent 60%), radial-gradient(50% 50% at 10% 90%, rgba(18,161,90,.12), transparent 60%), var(--navy); }
+.login-card { width: min(400px, 100%); padding: 34px 30px 28px; border-radius: 22px; background: var(--navy-2); border: 1px solid rgba(255,255,255,.08); color: #EAF1F8;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5); text-align: center; }
+.login-card .ava { width: 78px; height: 78px; margin: 0 auto 16px; border-radius: 50%; padding: 3px; background: var(--grad); box-shadow: 0 0 40px rgba(34,195,238,.35); }
+.login-card .ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; border: 3px solid var(--navy-2); display: block; }
+.login-card h1 { margin: 0 0 6px; font-size: 22px; } .login-card p { margin: 0 0 22px; color: var(--side-tx); font-size: 13.5px; line-height: 1.5; }
+.login-card input { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #fff; font-size: 15px; outline: none; }
+.login-card input:focus { border-color: #22C3EE; box-shadow: 0 0 0 4px rgba(34,195,238,.15); }
+.login-card .btn { width: 100%; justify-content: center; margin-top: 12px; padding: 13px; }
+.login-card .err { color: #FF8A80; font-size: 13px; min-height: 18px; margin-top: 10px; }
+.login-card .hint { margin-top: 16px; font-size: 11.5px; color: var(--side-tx2); }
+
+/* SPARQL / formulaires */
+textarea, .in { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg); color: var(--tx); font-size: 13px; }
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+select.in { cursor: pointer; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.field-l { display: block; font-size: 12px; font-weight: 700; color: var(--tx2); margin: 12px 0 6px; }
+.muted { color: var(--tx3); font-size: 12.5px; }
+
+/* schéma LangGraph */
+.g-view { overflow-x: auto; min-height: 120px; }
+.g-view svg { max-width: 100%; height: auto; }
+.g-src { font-size: 12px; white-space: pre; overflow-x: auto; color: var(--tx2); }
+/* données de la carte */
+.steps-l { margin: 4px 0 14px; padding-inline-start: 20px; color: var(--tx2); font-size: 13px; line-height: 1.7; }
+.drop.busy { opacity: .6; pointer-events: none; }
+.d-res { display: flex; gap: 10px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; }
+.d-res > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.d-res.ok { background: var(--green-bg, #12A15A14); color: var(--tx); } .d-res.ok > svg { color: #12A15A; }
+.d-res.bad { background: var(--red-bg); color: var(--tx); } .d-res.bad > svg { color: var(--red); }
+.d-res .up { color: #12A15A; } .d-res .down { color: #D93B3B; }
+/* marchés publics */
+.mp-demo { margin-bottom: 16px; border-color: #F2B70566; }
+.mp-bar { position: relative; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.mp-bar span { position: absolute; inset-inline-start: 0; border-radius: 999px; }
+.mp-t { inset-block: 0; background: color-mix(in srgb, var(--tx3) 45%, transparent); }
+.mp-p { top: 2px; height: 6px; background: #12A15A; }
+.mp-p.pill-ko { background: #D93B3B; } .mp-p.pill-mid { background: #F2B705; }
+/* vitrines */
+.drop { margin-top: 10px; border: 2px dashed var(--line-2); border-radius: 14px; padding: 22px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; display: block; }
+.drop:hover, .drop.over { border-color: var(--blue); background: var(--blue-bg); }
+.drop b { color: var(--blue); } .drop .muted { display: block; margin-top: 4px; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+.thumb { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.thumb .t-b { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.thumb .t-b .in { padding: 7px 9px; font-size: 12px; border-radius: 9px; }
+.pill-ok { background: var(--green-bg); color: var(--green); } .pill-ko { background: var(--red-bg); color: var(--red); }
+.pill-mid { background: var(--yellow-bg); color: #A57A00; } .pill-blue { background: var(--blue-bg); color: var(--blue); } .pill-grey { background: var(--bg); color: var(--tx3); border: 1px solid var(--line); }
+
+.fade { animation: fade .35s ease; } @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.skel { height: 120px; border-radius: var(--r); background: linear-gradient(90deg, var(--card), var(--bg), var(--card)); background-size: 200% 100%; animation: sk 1.2s infinite; border: 1px solid var(--line); }
+@keyframes sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); padding: 12px 18px; border-radius: 12px; background: var(--navy); color: #fff; font-size: 13.5px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.3); z-index: 60; display: flex; gap: 8px; align-items: center; animation: fade .3s ease; }
+.toast svg { color: #3CCB7F; }
+
+.burger { display: none; }
+@media (max-width: 1200px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g21, .g12 { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: fixed; z-index: 40; width: 270px; transform: translateX(-100%); transition: transform .25s; }
+  .side.open { transform: none; box-shadow: 20px 0 60px rgba(0,0,0,.4); }
+  .burger { display: inline-flex; }
+  main { padding: 18px 16px 50px; }
+  .g3, .g2 { grid-template-columns: 1fr; }
+  .score-box { flex-direction: column; text-align: center; }
+  .bar-r { grid-template-columns: 1fr 70px; } .bar-r .track { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1Zm6 0a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9S14.6 18.2 12 21c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5.5a2 2 0 0 1 2 2.4l-1.4 6A2 2 0 0 1 17.2 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M11 5c-.6 3.5-3 6.5-7 8M13 21l4-10 4 10M14.5 17.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<!-- Connexion -->
+<div class="login" id="login">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="ava"><img src="/static/img/dalila.png" alt=""></div>
+    <h1>Espace AFI</h1>
+    <p>Suivez la qualité des réponses de Dalila, ce que demandent les visiteurs et ce qu'elle apprend.</p>
+    <input id="token" type="password" placeholder="Code d'accès" aria-label="Code d'accès" autocomplete="current-password">
+    <button class="btn" type="submit">Se connecter</button>
+    <div class="err" id="loginErr"></div>
+    <div class="hint">Le code d'accès est la valeur DALILA_ADMIN_TOKEN du fichier .env.</div>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <div class="nav-t">Agents de l'AFI</div>
+    <div class="agent">
+      <button type="button" class="agent-h open" id="grpNejah" aria-expanded="true" aria-controls="navNejah">
+        <span class="agent-ava"><img src="/static/img/nejah/nejah-avatar.png" alt=""></span>
+        <span class="agent-n"><b>Nejah</b><small>Marchés publics</small></span>
+        <span class="count" id="cntNejah" hidden title="Marchés critiques"></span>
+        <svg class="chev" width="16" height="16"><use href="#i-chev"/></svg>
+      </button>
+      <nav class="nav agent-b" id="navNejah">
+        <button data-t="nejah"><svg width="18" height="18"><use href="#i-chat"/></svg>Discussion avec Nejah</button>
+        <button data-t="nejahdg"><svg width="18" height="18"><use href="#i-chart"/></svg>Tableau de bord DG</button>
+        <button data-t="nejahreg"><svg width="18" height="18"><use href="#i-scale"/></svg>Registre des marchés<span class="count" id="cntReg" hidden></span></button>
+      </nav>
+    </div>
+    <div class="agent">
+      <button type="button" class="agent-h" id="grpDalila" aria-expanded="false" aria-controls="navDalila">
+        <span class="agent-n"><b>Accueil des investisseurs</b></span>
+        <span class="count" id="cntGrp" hidden></span>
+        <svg class="chev" width="16" height="16"><use href="#i-chev"/></svg>
+      </button>
+      <div class="agent-b" id="navDalila" hidden>
+        <div class="nav-t">Suivi</div>
+        <nav class="nav" id="nav">
+          <button data-t="demandes"><svg width="18" height="18"><use href="#i-doc"/></svg>Demandes d'acquisition<span class="count" id="cntDem" hidden title="Déposées, à examiner"></span></button>
+          <button data-t="accueil"><svg width="18" height="18"><use href="#i-home"/></svg>Vue d'ensemble</button>
+          <button data-t="qualite"><svg width="18" height="18"><use href="#i-star"/></svg>Qualité des réponses</button>
+          <button data-t="visiteurs"><svg width="18" height="18"><use href="#i-chat"/></svg>Ce que demandent les visiteurs<span class="count" id="cntVis" hidden></span></button>
+          <button data-t="apprentissage"><svg width="18" height="18"><use href="#i-brain"/></svg>Apprentissage</button>
+        </nav>
+        <div class="nav-t">Contenus</div>
+        <nav class="nav" id="nav2">
+          <button data-t="donnees"><svg width="18" height="18"><use href="#i-db"/></svg>Données de la carte</button>
+          <button data-t="vitrines"><svg width="18" height="18"><use href="#i-cube"/></svg>Vitrines 3D des lots</button>
+          <button data-t="sources"><svg width="18" height="18"><use href="#i-globe"/></svg>Sources officielles</button>
+          <button data-t="technique"><svg width="18" height="18"><use href="#i-cog"/></svg>Fonctionnement technique</button>
+        </nav>
+      </div>
+    </div>
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-map"/></svg>Ouvrir la carte publique</a>
+      <button type="button" id="logout"><svg width="18" height="18"><use href="#i-out"/></svg>Se déconnecter</button>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (id) => `<svg width="18" height="18" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const nf = (n) => (n ?? 0).toLocaleString("fr-FR");
+let TOKEN = ""; try { TOKEN = sessionStorage.getItem("dalila_admin") || ""; } catch {}
+let current = "nejah";   // première page : Nejah, l'agent marchés publics
+
+// ---------------------------------------------------------------- vocabulaire simple
+const LANGS = { tn: "Tunisien", fr: "Français", en: "Anglais", ar: "Arabe", dz: "Algérien", ly: "Libyen", de: "Allemand", tr: "Turc" };
+const langName = (l, script) => (LANGS[l] || l) + (["tn", "dz", "ly"].includes(l) ? (script === "latn" ? " · lettres latines" : script === "arab" ? " · lettres arabes" : "") : "");
+const INTENTS = {
+  recherche_terrain: "Chercher un terrain", conseil_projet: "Conseil pour un projet", zones: "Voir les zones d'une région", fiche_zone: "Détails d'une zone",
+  comparaison: "Comparer des régions", service: "Démarche à l'AFI", orientation_service: "Trouver le bon service", incitations: "Avantages et aides de l'État",
+  budget: "Que puis-je acheter avec mon budget", accueil: "Salutation", connaissance: "Question générale", conseil_ouvert: "Question ouverte (conseil argumenté)",
+  synthese_tableau: "Résumé en tableau",
+  hors_donnees: "Question hors sujet", service_non_couvert: "Service que l'AFI ne propose pas", demande_acquisition: "Préparer une demande d'achat",
+  qualification: "Décrire son projet", erreur: "Incident technique", inconnu: "Non classé",
+};
+const CONCEPTS = { Lot: "terrain", superficie: "surface", projet: "projet", port: "port", proche: "proximité", prix: "prix", disponibilite: "disponibilité",
+  moins_cher: "moins cher", autoroute: "autoroute", aeroport: "aéroport", eau: "eau", electricite: "électricité", gaz: "gaz", ZoneIndustrielle: "zone industrielle",
+  svc_acquisition: "achat de lot", subvention: "aides", pieces: "documents à fournir", besoin_document: "besoin d'un document",
+  besoin_pret: "prêt bancaire", besoin_banque: "banque", procedure: "démarche", contact: "contact", exoneration: "exonération", peche: "pêche", textile: "textile", agroalimentaire: "agroalimentaire",
+  logistique: "logistique", comparer: "comparaison", emplois: "emplois", investissement: "investissement", Gouvernorat: "région", energie: "énergie" };
+// Regroupe les sujets qui ont le même nom lisible (tous les gouvernorats -> « une région précise »)
+const mergeTopics = (rows) => { const m = new Map(); rows.forEach(([k, v]) => { const n = conceptName(k); m.set(n, (m.get(n) || 0) + v); });
+  return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+const conceptName = (k) => CONCEPTS[k] || (/^g\d+$/.test(k) ? "une région précise" : /^z\d+$/.test(k) ? "une zone précise" : k.replace(/^svc_|^besoin_/, "").replace(/_/g, " "));
+const tagName = (t) => ({ aeb: "Tunisien", arq: "Algérien", ayl: "Libyen" })[String(t).split("-")[0]] || LANGS[String(t).split("-")[0]] || t;
+const LEARN_STATUS = { published: ["Appris", "pill-ok", "check"], rejected: ["Refusé", "pill-ko", "x"], rolled_back: ["Annulé", "pill-grey", "x"] };
+const SRC_STATUS = { ok: ["À jour", "pill-ok"], echec: ["Échec de lecture", "pill-ko"], "jamais lue": ["Pas encore lue", "pill-grey"] };
+const when = (ts) => {
+  if (!ts) return "—";
+  const d = (Date.now() / 1000 - ts);
+  if (d < 60) return "à l'instant"; if (d < 3600) return `il y a ${Math.round(d / 60)} min`; if (d < 86400) return `il y a ${Math.round(d / 3600)} h`;
+  return new Date(ts * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+};
+const pctCls = (v) => v >= 95 ? "ok" : v >= 80 ? "mid" : "bad";
+
+// ---------------------------------------------------------------- briques visuelles
+function ring(v, label, color) {
+  const r = 52, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, v)) / 100);
+  const col = color || (v >= 95 ? "#12A15A" : v >= 80 ? "#F2B705" : "#D93B3B");
+  return `<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/>
+    <circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>
+    <div class="r-v"><div><b>${Math.round(v)}<span style="font-size:16px">%</span></b><small>${esc(label)}</small></div></div></div>`;
+}
+function kpi(icon, tone, value, unit, label, hint) {
+  return `<div class="card kpi fade"><div class="k-ic ${tone}">${ic(icon)}</div><div class="k-v">${value}${unit ? `<small>${unit}</small>` : ""}</div>
+    <div class="k-l">${esc(label)}</div>${hint ? `<div class="k-h">${esc(hint)}</div>` : ""}</div>`;
+}
+function bars(rows, opts = {}) {
+  if (!rows.length) return empty("Aucune donnée pour l'instant.");
+  const max = opts.max || Math.max(...rows.map((r) => r.v), 1);
+  return `<div class="bars">${rows.map((r) => `<div class="bar-r"><div class="b-l" title="${esc(r.l)}">${esc(r.l)}${r.s ? `<small>${esc(r.s)}</small>` : ""}</div>
+    <div class="track"><div class="fill ${r.c || ""}" style="width:${Math.max(2, 100 * r.v / max)}%"></div></div><div class="b-v">${r.t ?? nf(r.v)}</div></div>`).join("")}</div>`;
+}
+function empty(msg, icon = "check") { return `<div class="empty"><span class="e-ic">${ic(icon)}</span>${esc(msg)}</div>`; }
+function badge(text, cls, icon) { return `<span class="badge ${cls}">${icon ? ic(icon) : ""}${esc(text)}</span>`; }
+function page(title, sub, actions = "") {
+  return `<div class="page-h fade"><div><button class="btn ghost sm burger" onclick="document.querySelector('#side').classList.toggle('open')">${ic("menu")}</button>
+    <h1>${esc(title)}</h1><p>${sub}</p></div><div class="row">${actions}</div></div>`;
+}
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.innerHTML = ic("check") + esc(msg); document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function loading() { $("#main").innerHTML = `<div class="grid g4">${'<div class="skel"></div>'.repeat(4)}</div><div class="skel sec-gap" style="height:260px"></div>`; }
+
+// ---------------------------------------------------------------- accès
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "X-Admin-Token": TOKEN, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  if (r.status === 401) { logout("Code d'accès incorrect."); throw new Error("401"); }
+  return r.json();
+}
+function logout(msg) {
+  window.NejahDashboard?.reset();
+  TOKEN = ""; try { sessionStorage.removeItem("dalila_admin"); } catch {}
+  $("#app").hidden = true; $("#login").hidden = false; $("#loginErr").textContent = msg || ""; $("#token").value = ""; $("#token").focus();
+}
+$("#loginForm").onsubmit = async (e) => {
+  e.preventDefault(); TOKEN = $("#token").value.trim(); if (!TOKEN) return;
+  const r = await fetch("/api/admin/moteurs", { headers: { "X-Admin-Token": TOKEN } });
+  if (r.status === 401) { $("#loginErr").textContent = "Code d'accès incorrect."; return; }
+  try { sessionStorage.setItem("dalila_admin", TOKEN); } catch {}
+  enter();
+};
+$("#logout").onclick = () => logout();
+function enter() {
+  $("#login").hidden = true; $("#app").hidden = false; show(location.hash.slice(1) || current);
+  // alertes de Dalila affichées sur son groupe, même replié
+  api("/api/nejah/registre").then((r) => setNejahCount(r.synthese.critiques)).catch(() => {});
+  api("/api/admin/demandes").then((d) => setDemCount(d.a_traiter)).catch(() => {});
+  api("/api/admin/besoins").then((b) => { const n = (b.sans_reponse || []).length; $("#cntVis").hidden = !n; $("#cntVis").textContent = n; syncGroupCount(); }).catch(() => {});
+}
+document.querySelectorAll(".nav button").forEach((b) => b.onclick = () => { $("#side").classList.remove("open"); show(b.dataset.t); });
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t && t !== current && views[t]) show(t); });
+
+// ---------------------------------------------------------------- groupes repliables (Nejah, Dalila)
+function openGroup(id, open) {
+  const h = $("#" + id), body = $("#" + h.getAttribute("aria-controls"));
+  h.classList.toggle("open", open); h.setAttribute("aria-expanded", String(open)); body.hidden = !open;
+}
+["grpNejah", "grpDalila"].forEach((id) => $("#" + id).onclick = () => openGroup(id, $("#" + id).getAttribute("aria-expanded") !== "true"));
+function syncGroupCount() {   // groupe Dalila fermé : ses alertes restent visibles sur l'en-tête
+  const n = ["#cntVis", "#cntDem"].reduce((a, s) => a + ($(s).hidden ? 0 : Number($(s).textContent) || 0), 0);
+  $("#cntGrp").hidden = !n; $("#cntGrp").textContent = n;
+}
+
+async function show(t) {
+  if (!views[t]) t = "nejah";
+  window.NejahDashboard?.unmount();     // Nejah (React) quitte la zone principale avant tout autre écran
+  current = t; history.replaceState(null, "", "#" + t);
+  document.querySelectorAll(".nav button").forEach((x) => x.classList.toggle("on", x.dataset.t === t));
+  const btn = document.querySelector(`.nav button[data-t="${t}"]`);
+  const grp = btn && btn.closest(".agent").querySelector(".agent-h");
+  if (grp && grp.getAttribute("aria-expanded") !== "true") openGroup(grp.id, true);
+  loading();
+  try { await views[t](); syncGroupCount(); }
+  catch (err) { if (String(err) !== "Error: 401") $("#main").innerHTML = page("Oups", "Les données n'ont pas pu être chargées. Vérifiez que le serveur tourne, puis réessayez.") + `<pre class="card">${esc(err)}</pre>`; }
+}
+
+// ---------------------------------------------------------------- écrans
+const views = {
+  // ============================== NEJAH : agent marchés publics (interface React chargée à la demande)
+  async nejah() { await nejahView("chat"); },
+  async nejahdg() { await nejahView("dg"); },
+
+  // ============================== VUE D'ENSEMBLE
+  async accueil() {
+    const [m, b, o, e, s] = await Promise.all([api("/api/admin/mesures"), api("/api/admin/besoins"), api("/api/admin/ontologie"), api("/api/admin/moteurs"), api("/api/admin/sources")]);
+    const p = m.production || {}; const last = (m.evaluations[0] || {}).data?.summary;
+    const score = last ? Math.round((last["langue_%"] + last["concepts_%"] + last["intention_%"] + last["faits_attendus_%"] + last["chiffres_exacts_%"] + last["coherence_langues_%"]) / 6) : null;
+    const pos = p.utiles || 0, neg = p.pas_utiles || 0;
+    const srcOk = s.urls.filter((u) => u.status === "ok").length;
+    const todo = [
+      [b.sans_reponse.length, "questions sont restées sans réponse ou hors des services de l'AFI", "visiteurs"],
+      [b.dialecte_mal_compris.length, "questions en dialecte n'ont pas été bien comprises", "visiteurs"],
+      [b.avis_negatifs.length, "réponses ont reçu un avis négatif", "visiteurs"],
+    ].filter((x) => x[0] > 0);
+    $("#cntVis").hidden = !b.sans_reponse.length; $("#cntVis").textContent = b.sans_reponse.length;
+    const hour = new Date().getHours();
+    $("#main").innerHTML = page(`${hour < 18 ? "Bonjour" : "Bonsoir"} 👋`, "Voici en un coup d'œil comment travaille Dalila, l'assistante de l'AFI.",
+      `<button class="btn ghost" onclick="show('accueil')">${ic("refresh")}Actualiser</button>`) + `
+      <div class="grid g4">
+        ${kpi("chat", "t-blue", nf(p.n), "", "Questions reçues", "Depuis la mise en service")}
+        ${kpi("target", "t-green", p.compris_pct ?? 0, "%", "Questions comprises", "Dalila a reconnu ce que voulait le visiteur")}
+        ${kpi("clock", "t-violet", ((p.ms_moy || 0) / 1000).toFixed(1), "s", "Temps de réponse moyen", "Objectif : moins de 35 secondes")}
+        ${kpi("up", "t-orange", pos + neg ? Math.round(100 * pos / (pos + neg)) : "—", pos + neg ? "%" : "", "Avis positifs", pos + neg ? `${pos} 👍 · ${neg} 👎` : "Aucun avis donné pour l'instant")}
+      </div>
+      <div class="grid g21 sec-gap">
+        <div class="card fade"><h2>${ic("star")}Qualité des réponses</h2><p class="sub">Résultat du dernier test automatique (50 questions dans 8 langues).</p>
+          ${last ? `<div class="score-box">${ring(score, "note globale")}<div><p class="verdict-t">${score >= 95 ? "Excellent" : score >= 80 ? "Bon, à surveiller" : "À améliorer"}</p>
+            <p class="verdict-p">${score >= 95 ? "Dalila comprend la langue, choisit la bonne action et donne des chiffres exacts, dans les 8 langues." : "Certains critères sont en dessous de l'objectif : voir le détail."}</p>
+            <p class="verdict-p" style="margin-top:8px"><span class="muted">Test : ${esc(last.label)} · ${when(m.evaluations[0].ts)}</span></p>
+            <button class="btn sm" style="margin-top:12px" onclick="show('qualite')">Voir le détail</button></div></div>` : empty("Aucun test lancé pour l'instant.", "star")}
+        </div>
+        <div class="card fade"><h2>${ic("shield")}État du système</h2><p class="sub">Tout doit être au vert pour que Dalila fonctionne pleinement.</p>
+          <div class="health">
+            ${health("brain", e.llm.disponible, "Intelligence artificielle", e.llm.disponible ? "Connectée (Gemini)" : "Indisponible : réponses sans IA")}
+            ${health("mic", e.voix.azure, "Voix (micro et lecture)", e.voix.azure ? "Connectée" : "Voix du navigateur seulement")}
+            ${health("db", o.coherente, "Base de connaissances", o.coherente ? "Cohérente" : "Incohérence détectée")}
+            ${health("globe", srcOk >= Math.ceil(s.urls.length / 2), "Sources officielles", `${srcOk} sur ${s.urls.length} lues`, true)}
+          </div></div>
+      </div>
+      <div class="grid g2 sec-gap">
+        <div class="card fade"><h2>${ic("lang")}Langues des visiteurs</h2><p class="sub">Dans quelle langue les visiteurs écrivent ou parlent.</p>
+          ${bars(b.langues.slice(0, 6).map((x) => ({ l: langName(x.lang, x.script), v: x.n, s: `${x.compris_pct ?? 0} % comprises` })))}</div>
+        <div class="card fade"><h2>${ic("chat")}À regarder</h2><p class="sub">Les points qui méritent l'attention d'un agent de l'AFI.</p>
+          ${todo.length ? `<div class="health">${todo.map(([n, txt, t]) => `<button class="todo" onclick="show('${t}')"><b>${n}</b><span>${esc(txt)}</span>${ic("eye")}</button>`).join("")}</div>`
+            : empty("Rien à signaler : tout va bien.")}</div>
+      </div>`;
+  },
+
+  // ============================== QUALITÉ
+  async qualite() {
+    const m = await api("/api/admin/mesures");
+    const evs = m.evaluations; const last = (evs[0] || {}).data?.summary;
+    const CRIT = [
+      ["langue_%", "lang", "t-blue", "Reconnaît la langue", "Tunisien, arabizi, arabe, français… détectés correctement"],
+      ["concepts_%", "brain", "t-violet", "Comprend les mots importants", "Terrain, port, surface, secteur d'activité…"],
+      ["intention_%", "target", "t-orange", "Choisit la bonne action", "Chercher un lot, comparer, donner une démarche…"],
+      ["faits_attendus_%", "check", "t-green", "Donne les bonnes informations", "Les zones et lots attendus apparaissent dans la réponse"],
+      ["chiffres_exacts_%", "shield", "t-green", "N'invente aucun chiffre", "Chaque prix et surface vient de la base de l'AFI"],
+      ["coherence_langues_%", "scale", "t-blue", "Même réponse dans toutes les langues", "La même question en 8 langues donne les mêmes zones"],
+    ];
+    let html = page("Qualité des réponses", "Un test automatique pose 50 questions à Dalila, dans 8 langues, et vérifie chaque réponse. Lancez-le après une modification pour vérifier que rien n'est cassé.",
+      `<button class="btn" id="runEval">${ic("play")}Lancer le test</button>`);
+    if (!last) { $("#main").innerHTML = html + `<div class="card">${empty("Aucun test lancé pour l'instant. Cliquez sur « Lancer le test ».", "star")}</div>`; bindEval(); return; }
+    const score = Math.round(CRIT.reduce((a, c) => a + last[c[0]], 0) / CRIT.length);
+    html += `<div class="grid g12">
+        <div class="card fade" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+          <h2 style="align-self:flex-start">${ic("star")}Note globale</h2>${ring(score, "sur 100")}
+          <p class="verdict-t" style="margin:4px 0 0">${score >= 95 ? "Excellent" : score >= 80 ? "Bon" : "À améliorer"}</p>
+          <p class="verdict-p">${esc(last.label)} · ${when(evs[0].ts)}<br>${last.n} questions · réponse en ${last.temps_moyen_s} s en moyenne</p></div>
+        <div class="card fade"><h2>${ic("check")}Les 6 critères vérifiés</h2><p class="sub">Objectif : 95 % ou plus pour chaque critère.</p>
+          ${CRIT.map(([k, i, tone, t, d]) => `<div class="crit"><span class="c-ic ${tone}">${ic(i)}</span><div><b>${t}</b><span>${d}</span></div>
+            <span class="pct ${pctCls(last[k])}">${last[k]} %</span></div>`).join("")}</div>
+      </div>
+      <div class="grid g2 sec-gap">
+        <div class="card fade"><h2>${ic("lang")}Réussite par langue</h2><p class="sub">Langue reconnue et bonne action choisie.</p>
+          ${bars(Object.entries(last.par_langue).map(([l, v]) => ({ l: LANGS[l] || l, v, t: v + " %", c: v >= 95 ? "green" : "orange" })), { max: 100 })}</div>
+        <div class="card fade"><h2>${ic("clock")}Historique des tests</h2><p class="sub">Note globale de chaque test, du plus ancien au plus récent.</p>
+          <div class="hist">${evs.slice(0, 8).reverse().map((e) => { const s = e.data.summary;
+            const g = Math.round(CRIT.reduce((a, c) => a + (s[c[0]] ?? 0), 0) / CRIT.length);
+            return `<div class="col" title="${esc(s.label)}"><span class="cv">${g}%</span><div class="colbar ${g < 95 ? "warn" : ""}" style="height:${Math.max(8, Math.round((g - 40) * 1.7))}px"></div>
+              <span class="cl">${esc(s.label)}</span></div>`; }).join("")}</div></div>
+      </div>`;
+    $("#main").innerHTML = html; bindEval();
+  },
+
+  // ============================== VISITEURS
+  async visiteurs() {
+    const b = await api("/api/admin/besoins");
+    $("#cntVis").hidden = !b.sans_reponse.length; $("#cntVis").textContent = b.sans_reponse.length;
+    const qItem = (q, extra = "") => `<div class="li"><div><div class="q" dir="auto">${esc(q.question)}</div><div class="m">${badge(langName(q.lang, q.script), "pill-blue")}<span>${when(q.ts)}</span>${extra}</div></div></div>`;
+    $("#main").innerHTML = page("Ce que demandent les visiteurs", "Les sujets les plus demandés et les questions où Dalila a eu des difficultés. Les questions sont anonymisées : aucun nom, téléphone ni e-mail n'est conservé.",
+      `<button class="btn ghost" onclick="show('visiteurs')">${ic("refresh")}Actualiser</button>`) + `
+      <div class="grid g2">
+        <div class="card fade"><h2>${ic("target")}Ce que les visiteurs veulent faire</h2><p class="sub">Classement des demandes par type.</p>
+          ${bars(b.intentions.slice(0, 9).map((x) => ({ l: INTENTS[x.intent] || x.intent, v: x.n, c: ["hors_donnees", "service_non_couvert", "erreur"].includes(x.intent) ? "orange" : "" })))}</div>
+        <div class="card fade"><h2>${ic("lang")}Langues utilisées</h2><p class="sub">Et la part des questions comprises dans chaque langue.</p>
+          ${bars(b.langues.map((x) => ({ l: langName(x.lang, x.script), v: x.n, s: `${x.compris_pct ?? 0} % comprises` })))}</div>
+      </div>
+      <div class="card fade sec-gap"><h2>${ic("hash")}Sujets les plus cités</h2><p class="sub">Les mots-clés reconnus dans les questions, avec leur nombre de mentions.</p>
+        <div class="tags">${mergeTopics(b.concepts_frequents).slice(0, 24).map(([k, v]) => `<span class="tag">${esc(k)}<b>${v}</b></span>`).join("")}</div></div>
+      <div class="grid g2 sec-gap">
+        <div class="card fade"><h2>${ic("help")}Questions sans réponse</h2><p class="sub">Hors sujet, ou service que l'AFI ne propose pas. Utile pour enrichir la base de connaissances.</p>
+          ${b.sans_reponse.length ? `<div class="list">${b.sans_reponse.slice(0, 12).map((q) => qItem(q, badge(INTENTS[q.intent] || q.intent, "pill-mid"))).join("")}</div>` : empty("Toutes les questions ont reçu une réponse.")}</div>
+        <div class="card fade"><h2>${ic("lang")}Dialecte mal compris</h2><p class="sub">Les mots en orange étaient inconnus. Dalila en apprend une partie seule (voir Apprentissage).</p>
+          ${b.dialecte_mal_compris.length ? `<div class="list">${b.dialecte_mal_compris.slice(0, 12).map((q) => {
+            let w = []; try { w = JSON.parse(q.unknown_tokens || "[]"); } catch {}
+            return qItem(q, w.length ? `<span class="tags">${w.slice(0, 6).map((x) => `<span class="tag word">${esc(x)}</span>`).join("")}</span>` : ""); }).join("")}</div>` : empty("Aucune difficulté en dialecte.")}</div>
+      </div>
+      <div class="card fade sec-gap"><h2>${ic("up")}Avis négatifs des visiteurs</h2><p class="sub">Réponses marquées « pas utile » (👎), avec le commentaire éventuel.</p>
+        ${b.avis_negatifs.length ? `<div class="list">${b.avis_negatifs.map((q) => qItem(q, q.avis_commentaire ? `<span>« ${esc(q.avis_commentaire)} »</span>` : "")).join("")}</div>` : empty("Aucun avis négatif.")}</div>`;
+  },
+
+  // ============================== APPRENTISSAGE
+  async apprentissage() {
+    const [j, c] = await Promise.all([api("/api/admin/journal"), api("/api/admin/candidats")]);
+    const n = (s) => j.filter((x) => x.status === s).length;
+    const pending = c.filter((x) => !x.traite);
+    $("#main").innerHTML = page("Apprentissage", "Quand des visiteurs utilisent un mot que Dalila ne connaît pas, elle peut l'apprendre. Un mot n'est appris qu'après <b>3 conversations différentes</b> et des contrôles automatiques. Vous pouvez annuler n'importe quel apprentissage.",
+      `<button class="btn" id="learn">${ic("brain")}Apprendre maintenant</button>`) + `
+      <div class="grid g4">
+        ${kpi("check", "t-green", n("published"), "", "Appris", "Utilisés dans les réponses")}
+        ${kpi("x", "t-red", n("rejected"), "", "Refusés", "Bloqués par les contrôles")}
+        ${kpi("refresh", "t-yellow", n("rolled_back"), "", "Annulés", "Retirés par un agent")}
+        ${kpi("clock", "t-blue", pending.length, "", "En attente", "Pas encore assez de conversations")}
+      </div>
+      <div class="grid g21 sec-gap">
+        <div class="card fade"><h2>${ic("brain")}Historique</h2><p class="sub">Du plus récent au plus ancien. Cliquez sur « Contrôles » pour voir chaque vérification.</p>
+          ${j.length ? `<div class="list">${j.map(learnItem).join("")}</div>` : empty("Rien appris pour l'instant.", "brain")}</div>
+        <div class="card fade"><h2>${ic("clock")}En attente de preuves</h2><p class="sub">Mots repérés dans les conversations. Ils sont proposés à l'apprentissage à partir de 3 conversations.</p>
+          ${pending.length ? `<div class="list">${pending.slice(0, 14).map((x) => `<div class="li"><div><div class="q">« ${esc(x.word)} » <span class="muted">→ ${esc(conceptName(x.concept))}</span></div>
+            <div class="m">${badge(tagName(x.lang), "pill-blue")}<span class="prog"><span class="track"><span class="fill" style="display:block;width:${Math.min(100, 100 * x.conversations / 3)}%"></span></span>${x.conversations}/3</span></div></div></div>`).join("")}</div>`
+            : empty("Aucun mot en attente.")}</div>
+      </div>`;
+    $("#learn").onclick = async (e) => {
+      e.currentTarget.disabled = true; e.currentTarget.innerHTML = `<span class="spin"></span>Apprentissage…`;
+      const r = await api("/api/admin/apprendre", { method: "POST" });
+      toast(r.skipped ? "Un apprentissage est déjà en cours." : `Terminé : ${(r.synonymes || []).length} mot(s) examiné(s).`); show("apprentissage");
+    };
+    document.querySelectorAll("[data-rb]").forEach((btn) => btn.onclick = async () => {
+      if (!confirm("Annuler cet apprentissage ? Dalila ne l'utilisera plus dans ses réponses.")) return;
+      await api(`/api/admin/journal/${btn.dataset.rb}/annuler`, { method: "POST" }); toast("Apprentissage annulé."); show("apprentissage"); });
+  },
+
+  // ============================== VITRINES (définie plus bas)
+  async vitrines() { return vitrinesView(); },
+  async nejahreg() { return registreView(); },
+  async demandes() { return demandesView(); },
+  async marches() { return show("nejahreg"); },     // ancien lien #marches : le registre est passé dans Nejah
+  async donnees() { return donneesView(); },
+
+  // ============================== SOURCES
+  async sources() {
+    const s = await api("/api/admin/sources");
+    $("#main").innerHTML = page("Sources officielles", "Dalila relit chaque semaine les sites officiels (TIA, APII, APIA…) pour enrichir ses réponses. Le texte d'un site n'est jamais traité comme un ordre : les consignes cachées sont retirées.",
+      `<button class="btn" id="all">${ic("refresh")}Relire toutes les sources</button>`) + `
+      <div class="grid g3">${s.urls.map((u) => { const [lab, cls] = SRC_STATUS[u.status || "jamais lue"] || [u.status, "pill-grey"];
+        return `<div class="card fade"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${ic("globe")}${esc(({ afi_services: "AFI · services", demo_piege: "Démo · page piégée" })[u.name] || u.organisme || u.name.toUpperCase())}</h2>${badge(lab, cls)}</div>
+          <p class="sub" style="margin:8px 0 12px;word-break:break-all"><a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.url.replace(/^https?:\/\//, ""))}</a></p>
+          <div class="list" style="font-size:12.5px">
+            <div class="li"><span class="muted">Dernière lecture réussie</span><b>${when(u.last_success)}</b></div>
+            <div class="li"><span class="muted">Extraits utilisables</span><b>${nf(u.snippets)}</b></div>
+            ${u.injection_flags ? `<div class="li"><span class="muted">Consignes piégées retirées</span><b style="color:var(--orange)">${u.injection_flags}</b></div>` : ""}
+            ${u.error ? `<div class="li"><span class="muted">Erreur</span><span style="color:var(--red);font-size:12px">${esc(String(u.error).slice(0, 80))}</span></div>` : ""}
+          </div>
+          <button class="btn ghost sm" style="margin-top:12px" data-src="${esc(u.name)}">${ic("refresh")}Relire</button></div>`; }).join("")}</div>
+      <div class="card fade sec-gap"><h2>${ic("shield")}Sources citées sans lecture automatique</h2><p class="sub">Ces sites sont protégés (captcha) : Dalila les cite, sans les lire.</p>
+        <div class="list">${s.citees_sans_lecture.map((x) => `<div class="li"><div><div class="q">${esc(x.organisme)}</div><div class="m">${esc(x.role)}</div></div><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\//, ""))}</a></div>`).join("")}</div></div>`;
+    $("#all").onclick = async (e) => { e.currentTarget.disabled = true; e.currentTarget.innerHTML = `<span class="spin"></span>Lecture en cours…`;
+      await api("/api/admin/sources/relire", { method: "POST" }); toast("Sources relues."); show("sources"); };
+    document.querySelectorAll("[data-src]").forEach((b) => b.onclick = async () => { b.disabled = true; b.innerHTML = `<span class="spin" style="border-color:var(--line);border-top-color:var(--blue)"></span>Lecture…`;
+      await api("/api/admin/sources/relire?name=" + encodeURIComponent(b.dataset.src), { method: "POST" }); show("sources"); });
+  },
+
+  // ============================== TECHNIQUE
+  async technique() {
+    const [o, e] = await Promise.all([api("/api/admin/ontologie"), api("/api/admin/moteurs")]);
+    const FAM = { Lieu: "Lieux (régions, zones)", Lot: "Terrains (lots)", SecteurActivite: "Secteurs d'activité", Commodite: "Équipements proches (port, eau…)",
+      Demarche: "Démarches", Incitation: "Avantages", Organisme: "Organismes (APII, APIA…)", Projet: "Projet", ServiceAFI: "Services de l'AFI" };
+    $("#main").innerHTML = page("Fonctionnement technique", "Pour les équipes techniques : les moteurs utilisés et la base de connaissances (ontologie) qui structure ce que Dalila sait.") + `
+      <div class="grid g2">
+        <div class="card fade"><h2>${ic("cog")}Moteurs utilisés</h2><p class="sub">Modifiables dans config.yaml, sans toucher au code. Les clés secrètes restent dans .env.</p>
+          <div class="health">
+            ${health("brain", e.llm.disponible, "Intelligence artificielle", `${esc(e.llm.provider)} · ${esc((e.llm.modeles || [])[0] || "")} · ${nf(e.llm.appels)} appels`)}
+            ${health("mic", e.voix.azure, "Reconnaissance vocale", `Micro → texte : ${esc(e.voix.stt)}`)}
+            ${health("mic", e.voix.azure, "Lecture vocale", `Texte → voix : ${esc(e.voix.tts)} (dialectes : Gemini, voix Sulafat)`)}
+            ${health("hash", true, "Recherche par le sens", e.embeddings === "tfidf" ? "TF-IDF local (gratuit, hors ligne)" : esc(e.embeddings))}
+            ${health("lang", true, "Langues actives", (e.langues_actives || []).map((l) => LANGS[l] || l).join(", "))}
+          </div>
+          <h2 class="sec-gap" style="margin-top:20px">${ic("clock")}Appels à Gemini depuis le démarrage</h2>
+          <p class="sub">Le premier modèle sert presque toujours ; le second prend le relais s'il est saturé. Une réponse coupée est refusée puis redemandée.</p>
+          ${Object.keys(e.llm.par_modele || {}).length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Modèle</th><th>Appels</th><th>Réussis</th><th>Temps moyen</th><th>Échecs</th></tr></thead><tbody>
+            ${Object.entries(e.llm.par_modele).map(([m, s]) => `<tr><td><b>${esc(m)}</b></td><td>${nf(s.appels)}</td>
+              <td>${badge((s.taux_reussite_pct ?? 0) + " %", s.taux_reussite_pct >= 95 ? "pill-ok" : s.taux_reussite_pct >= 80 ? "pill-mid" : "pill-ko")}</td>
+              <td>${s.temps_moyen_s != null ? s.temps_moyen_s.toLocaleString("fr-FR") + " s" : "—"}</td>
+              <td>${Object.entries(s.echecs).map(([k, n]) => `${esc(k)} × ${n}`).join(", ") || "aucun"}</td></tr>`).join("")}</tbody></table></div>`
+            : empty("Aucun appel depuis le démarrage du serveur (les réponses déjà traduites viennent du cache).", "clock")}
+          ${e.llm.derniere_erreur ? `<p class="muted" style="margin-top:10px">Dernière erreur IA : ${esc(e.llm.derniere_erreur)}</p>` : ""}</div>
+        <div class="card fade"><h2>${ic("db")}Base de connaissances (ontologie)</h2><p class="sub">Graphe OWL/RDF : les concepts, leurs noms dans 8 langues et leurs liens.</p>
+          <div class="grid g3" style="gap:10px;margin-bottom:14px">
+            <div class="h-row" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Version</span><b style="font-size:20px">v${o.version}</b></div>
+            <div class="h-row" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Faits (triplets)</span><b style="font-size:20px">${nf(o.triplets)}</b></div>
+            <div class="h-row" style="flex-direction:column;align-items:flex-start;gap:2px"><span>Mots appris</span><b style="font-size:20px">${nf(o.libelles_appris)}</b></div>
+          </div>
+          ${health("shield", o.coherente, "Cohérence logique", o.coherente ? "Vérifiée par le raisonneur OWL-RL" : "Problème : " + esc((o.problemes || []).join(", ")))}
+          <div style="margin-top:14px">${bars(Object.entries(o.familles).filter(([f]) => f !== "Lot").map(([f, n]) => ({ l: FAM[f] || f, v: n })))}</div>
+          <p class="muted" style="margin-top:10px">+ ${nf(o.familles.Lot)} terrains (lots) issus de la base de l'AFI.</p>
+          <button class="btn ghost sm" id="ttl" style="margin-top:8px">Télécharger le graphe (Turtle)</button></div>
+      </div>
+      <div class="card fade sec-gap"><h2>${ic("brain")}Comment Dalila raisonne (graphe LangGraph)</h2>
+        <p class="sub">Chaque question traverse ce graphe : comprendre → décider → une action → rédiger → journaliser. La branche est choisie par des règles et l'ontologie (pas par l'IA), donc la même question suit toujours le même chemin.</p>
+        <div class="row" style="gap:6px;margin-bottom:12px" id="gTabs">
+          <button class="btn sm" data-g="conversation">Conversation</button><button class="btn ghost sm" data-g="apprentissage">Apprentissage</button></div>
+        <div id="gView" class="g-view">${empty("Chargement du schéma…", "brain")}</div></div>
+      <details class="card fade sec-gap"><summary style="cursor:pointer;font-weight:700">${ic("db")} Console de requêtes SPARQL (avancé, lecture seule)</summary>
+        <textarea id="q" rows="7" style="margin-top:12px">SELECT ?secteur ?organisme ?commodite WHERE {
+  ?s a afi:SecteurActivite ; skos:prefLabel ?secteur .
+  OPTIONAL { ?s afi:organismeCompetent/skos:prefLabel ?organisme . FILTER(lang(?organisme)="fr") }
+  OPTIONAL { ?s afi:necessiteCommodite/skos:prefLabel ?commodite . FILTER(lang(?commodite)="fr") }
+  FILTER(lang(?secteur)="fr") } LIMIT 50</textarea>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="run">${ic("play")}Exécuter</button></div><div id="res" style="margin-top:12px"></div></details>`;
+    $("#run").onclick = async () => {
+      const r = await api("/api/admin/sparql", { method: "POST", body: JSON.stringify({ query: $("#q").value }) });
+      $("#res").innerHTML = r.rows ? `<div class="tbl-wrap"><table class="tbl"><tr>${r.vars.map((v) => `<th>${esc(v)}</th>`).join("")}</tr>${r.rows.map((row) => `<tr>${row.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</table></div>`
+        : `<pre>${esc(JSON.stringify(r, null, 2))}</pre>`;
+    };
+    // schéma du graphe LangGraph (Mermaid généré par le serveur à partir du graphe réel)
+    (async () => {
+      let g;
+      try { g = await api("/api/admin/graphes"); } catch { $("#gView").innerHTML = empty("Schéma indisponible.", "brain"); return; }
+      let mermaid = null;
+      try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs")).default;
+        mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default", securityLevel: "strict",
+          flowchart: { curve: "basis", nodeSpacing: 18, rankSpacing: 46 } }); } catch { mermaid = null; }
+      const draw = async (k) => {
+        document.querySelectorAll("#gTabs [data-g]").forEach((b) => b.classList.toggle("ghost", b.dataset.g !== k));
+        const src = g.schemas[k];
+        if (!mermaid) { $("#gView").innerHTML = `<pre class="g-src">${esc(src)}</pre>`; return; }
+        try { const { svg } = await mermaid.render("g" + Date.now(), src); $("#gView").innerHTML = svg; }
+        catch { $("#gView").innerHTML = `<pre class="g-src">${esc(src)}</pre>`; }
+      };
+      document.querySelectorAll("#gTabs [data-g]").forEach((b) => b.onclick = () => draw(b.dataset.g));
+      draw("conversation");
+    })();
+    $("#ttl").onclick = async () => { const r = await fetch("/api/admin/ontologie.ttl", { headers: { "X-Admin-Token": TOKEN } });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(await r.blob()); a.download = "afi-ontologie.ttl"; a.click(); };
+  },
+};
+
+function health(icon, ok, title, detail, warnOnly) {
+  const cls = ok ? "t-green" : warnOnly ? "t-yellow" : "t-red";
+  return `<div class="h-row"><span class="h-ic ${cls}">${ic(icon)}</span><div><b>${esc(title)}</b><span>${detail}</span></div>
+    ${badge(ok ? "OK" : warnOnly ? "À vérifier" : "Problème", ok ? "pill-ok" : warnOnly ? "pill-mid" : "pill-ko", ok ? "check" : "x")}</div>`;
+}
+function learnItem(r) {
+  const [lab, cls, icon] = LEARN_STATUS[r.status] || [r.status, "pill-grey", "clock"];
+  let checks = []; try { checks = JSON.parse(r.checks || "[]"); } catch {}
+  let word = r.label;
+  if (!word && r.payload) { try { word = JSON.parse(r.payload).question; } catch {} }
+  const kind = r.kind === "synonym" ? "Nouveau mot" : "Nouvelle réponse";
+  return `<div class="learn"><div class="learn-h">${badge(lab, cls, icon)}<span class="w" dir="auto">« ${esc(word || "—")} »</span>
+    ${r.concept ? `<span class="arrow">→</span><span>${esc(conceptName(r.concept))}</span>` : ""}<span class="sp"></span>
+    <span class="muted">${kind} · ${when(r.ts)}</span>${r.status === "published" ? `<button class="btn danger sm" data-rb="${r.id}">Annuler</button>` : ""}</div>
+    ${checks.length ? `<details><summary>Contrôles : ${checks.filter((x) => x.ok).length} réussis sur ${checks.length}</summary><div class="checks">
+      ${checks.map((x) => `<span title="${esc(x.detail || "")}">${x.ok ? `<svg width="14" height="14" class="ok-i"><use href="#i-check"/></svg>` : `<svg width="14" height="14" class="ko-i"><use href="#i-x"/></svg>`}${esc(x.controle)}</span>`).join("")}</div></details>` : ""}
+    ${r.reason && r.status === "rejected" ? `<div class="muted" style="margin-top:6px">${esc(r.reason)}</div>` : ""}</div>`;
+}
+function bindEval() {
+  $("#runEval").onclick = async (e) => {
+    const btn = e.currentTarget; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>Test en cours (1 à 2 min)…`;
+    const label = "test du " + new Date().toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    await api("/api/admin/evaluer?label=" + encodeURIComponent(label), { method: "POST" }); toast("Test terminé."); show("qualite");
+  };
+}
+
+// ---------------------------------------------------------------- données de la carte (import d'un export SQL)
+const fmtDate = (iso) => new Date(iso.replace(" ", "T") + (iso.length <= 19 && iso.includes(" ") ? "Z" : "")).toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+function diffTxt(a, b) { const d = (b ?? 0) - (a ?? 0); return d === 0 ? `<span class="muted">inchangé</span>` : `<b class="${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${nf(d)}</b>`; }
+async function donneesView() {
+  const r = await api("/api/admin/donnees");
+  const act = r.versions.find((v) => v.active) || {};
+  $("#main").innerHTML = page("Données de la carte", "Les zones, les lots, les prix et les fiches que Dalila utilise viennent de la base de l'AFI. Quand elle change (lot vendu, nouvelle zone, nouveau prix), envoyez ici le nouvel export : la carte et Dalila se mettent à jour sans arrêter le service.") + `
+    <div class="grid g4">
+      ${kpi("map", "t-blue", nf(act.zones ?? 0), "", "Zones sur la carte", "Zones visibles par les investisseurs")}
+      ${kpi("cube", "t-violet", nf(act.lots ?? 0), "", "Lots au total", "Tous états confondus")}
+      ${kpi("check", "t-green", nf(act.lots_disponibles ?? 0), "", "Lots disponibles", "Proposés par Dalila")}
+      ${kpi("chat", "t-orange", nf(act.fiches ?? 0), "", "Fiches de connaissances", "Réponses validées par l'AFI")}
+    </div>
+    <div class="grid g12 sec-gap">
+      <div class="card fade"><h2>${ic("upload")}Mettre à jour les données</h2>
+        <p class="sub">Exportez la base de la carte (phpMyAdmin → Exporter → format SQL), puis déposez le fichier ici.</p>
+        <ol class="steps-l"><li>Le fichier est lu, <b>jamais exécuté</b>.</li><li>Les noms des promoteurs et les références de contrat sont effacés.</li>
+          <li>La nouvelle version est vérifiée : si une table manque, l'import est refusé et rien ne change.</li><li>L'ancienne version est gardée : un clic suffit pour y revenir.</li></ol>
+        <label class="drop" id="dDrop"><input id="dFile" type="file" accept=".sql" hidden>
+          ${ic("upload")}<div><b>Glissez l'export .sql ici</b> ou cliquez pour choisir</div><span class="muted" id="dUp">80 Mo au maximum</span></label>
+        <div id="dRes"></div>
+      </div>
+      <div class="card fade"><h2>${ic("refresh")}Versions des données</h2><p class="sub">La version en service est celle que voient la carte et Dalila.</p>
+        <div class="list">${r.versions.map((v) => `<div class="li"><div><div class="q">${v.origine ? "Base d'origine (livrée avec le projet)" : "Import du " + fmtDate(v.date)}</div>
+          <div class="m">${v.active ? badge("En service", "pill-ok", "check") : ""}<span>${nf(v.zones ?? 0)} zones · ${nf(v.lots_disponibles ?? 0)} lots disponibles · ${v.taille_mo} Mo</span></div></div>
+          ${v.active ? "" : `<button class="btn ghost sm" data-ver="${esc(v.fichier)}">Revenir à cette version</button>`}</div>`).join("")}</div>
+        ${r.historique.length ? `<h2 class="sec-gap" style="margin-top:20px">${ic("clock")}Dernières opérations</h2><div class="list">${r.historique.map((h) =>
+          `<div class="li"><div><div class="q">${h.kind === "import" ? "Import de « " + esc(h.data.source || "") + " »" : "Retour à une version précédente"}</div>
+          <div class="m"><span>${fmtDate(h.ts)}</span>${h.data.apres ? `<span>${nf(h.data.apres.lots_disponibles)} lots disponibles</span>` : ""}</div></div></div>`).join("")}</div>` : ""}
+      </div>
+    </div>`;
+  const go = async (file) => {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".sql")) { toast("Choisissez un fichier .sql"); return; }
+    $("#dUp").textContent = `Import de ${file.name}… (quelques secondes)`; $("#dDrop").classList.add("busy");
+    const fd = new FormData(); fd.append("fichier", file);
+    const res = await upload("/api/admin/donnees/import", fd);
+    $("#dDrop").classList.remove("busy"); $("#dUp").textContent = "80 Mo au maximum";
+    if (res.error || res.detail) { $("#dRes").innerHTML = `<div class="d-res bad">${ic("x")}<div>${esc(res.error || "Import impossible.")}</div></div>`; return; }
+    const a = res.avant || {}, b = res.apres || {};
+    $("#dRes").innerHTML = `<div class="d-res ok">${ic("check")}<div><b>Données mises à jour.</b> La carte et Dalila utilisent maintenant cette version.
+      <table class="tbl" style="margin-top:10px"><thead><tr><th></th><th>Avant</th><th>Après</th><th>Différence</th></tr></thead><tbody>
+      ${[["Zones sur la carte", "zones"], ["Lots au total", "lots"], ["Lots disponibles", "lots_disponibles"], ["Fiches de connaissances", "fiches"]].map(([l, k]) =>
+        `<tr><td>${l}</td><td>${nf(a[k] ?? 0)}</td><td>${nf(b[k] ?? 0)}</td><td>${diffTxt(a[k], b[k])}</td></tr>`).join("")}</tbody></table></div></div>`;
+    toast("Données mises à jour."); setTimeout(() => show("donnees"), 4000);
+  };
+  $("#dFile").onchange = (e) => go(e.target.files[0]);
+  const dz = $("#dDrop");
+  dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("over"); };
+  dz.ondragleave = () => dz.classList.remove("over");
+  dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove("over"); go(e.dataTransfer.files[0]); };
+  document.querySelectorAll("[data-ver]").forEach((b) => b.onclick = async () => {
+    if (!confirm("Remettre cette version en service ? La carte et Dalila l'utiliseront immédiatement.")) return;
+    const res = await api("/api/admin/donnees/restaurer", { method: "POST", body: JSON.stringify({ fichier: b.dataset.ver }) });
+    if (res.error) { alert(res.error); return; }
+    toast("Version remise en service."); show("donnees");
+  });
+}
+
+// ---------------------------------------------------------------- Nejah · registre des marchés (base de Nejah, source unique)
+const NIV_NJ = { critique: ["Critique", "pill-ko"], vigilance: ["Vigilance", "pill-mid"], info: ["Information", "pill-blue"], conforme: ["Conforme", "pill-ok"] };
+const dtf = (v) => v == null ? "—" : v >= 1e6 ? (v / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " MDT" : Math.round(v).toLocaleString("fr-FR") + " DT";
+const pct = (v) => v == null ? "—" : Math.round(v) + " %";
+let REG = { marches: [], natures: {}, statuts: {} };
+function setNejahCount(n) { ["#cntNejah", "#cntReg"].forEach((s) => { $(s).hidden = !n; $(s).textContent = n; }); }
+// ---------------------------------------------------------------- DEMANDES D'ACQUISITION (page publique /demande et chat de Dalila)
+const DEM_CLS = { preparee: "pill-grey", deposee: "pill-blue", en_examen: "pill-mid", incomplete: "pill-ko", retenue: "pill-ok", non_retenue: "pill-grey" };
+const DEM_ORIG = { chat: "Chat de Dalila", page: "Page de dépôt", "chat + page": "Chat puis page de dépôt" };
+let DEM = null, DEM_FILTRE = "";
+function setDemCount(n) { const c = $("#cntDem"); if (!c) return; c.hidden = !n; c.textContent = n; syncGroupCount(); }
+const dtn = (v) => v == null || v === "" ? "—" : Number(v).toLocaleString("fr-FR");
+async function demandesView(ouvrir) {
+  DEM = await api("/api/admin/demandes"); setDemCount(DEM.a_traiter);
+  const ps = DEM.par_statut, liste = DEM.demandes.filter((d) => !DEM_FILTRE || d.statut === DEM_FILTRE);
+  $("#main").innerHTML = page("Demandes d'acquisition", "Demandes de lots industriels déposées par les promoteurs sur la page « Déposer ma demande », ou préparées avec Dalila dans le chat. Changez le statut au fil de l'examen : chaque changement est daté dans l'historique de la demande.",
+    `<a class="btn ghost" href="/demande" target="_blank" rel="noopener">${ic("eye")}Voir la page de dépôt</a><button class="btn ghost" onclick="show('demandes')">${ic("refresh")}Actualiser</button>`) + `
+    <div class="grid g4">
+      ${kpi("upload", "t-blue", ps.deposee, "", "À examiner", "Déposées en ligne, pas encore prises en charge")}
+      ${kpi("clock", "t-yellow", ps.en_examen, "", "En examen", "Prises en charge par un agent")}
+      ${kpi("x", "t-red", ps.incomplete, "", "Dossiers incomplets", "Pièces demandées au promoteur")}
+      ${kpi("chat", "t-green", ps.preparee, "", "Préparées dans le chat", "Brouillons confirmés, pas encore déposés")}
+    </div>
+    <div class="card fade sec-gap">
+      <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">${ic("doc")}${liste.length} demande${liste.length > 1 ? "s" : ""}</h2>
+        <label class="row" style="gap:8px"><span class="muted">Statut</span><select class="in" id="demF" style="width:auto">
+          <option value="">Tous (${DEM.demandes.length})</option>${Object.entries(DEM.statuts).map(([k, l]) => `<option value="${k}" ${k === DEM_FILTRE ? "selected" : ""}>${esc(l)} (${ps[k]})</option>`).join("")}</select></label></div>
+      <div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Référence</th><th>Société</th><th>Terrain</th><th>Projet</th><th>Pièces</th><th>Statut</th><th></th></tr></thead><tbody>
+      ${liste.length ? liste.map((d) => { const v = d.donnees; return `<tr>
+        <td><b>${esc(d.reference)}</b><div class="muted" style="font-size:12px">${when(d.maj || d.ts)} · ${esc(DEM_ORIG[d.origine] || d.origine)}</div></td>
+        <td><div style="font-weight:600">${esc(v.raison_sociale || "—")}</div><div class="muted" style="font-size:12px">${esc(v.representant_legal || "")}</div></td>
+        <td>${v.zone ? esc(v.zone.nom) : "—"}${v.lot ? `<div class="muted" style="font-size:12px">Lot ${esc(v.lot.numero)}</div>` : ""}</td>
+        <td><div>${esc(v.secteur || "—")}</div><div class="muted" style="font-size:12px">${v.superficie_demandee_m2 ? dtn(v.superficie_demandee_m2) + " m²" : ""}${v.emplois_prevus ? " · " + dtn(v.emplois_prevus) + " emplois" : ""}</div></td>
+        <td style="white-space:nowrap">${(v.pieces || []).length}/${(v.pieces_a_joindre || []).length || 5}</td>
+        <td>${badge(DEM.statuts[d.statut], DEM_CLS[d.statut])}</td>
+        <td><button class="btn ghost sm" data-dem="${esc(d.reference)}">Ouvrir</button></td></tr>`; }).join("")
+        : `<tr><td colspan="7">${empty(DEM.demandes.length ? "Aucune demande avec ce statut." : "Aucune demande pour l'instant. Elles apparaîtront ici dès qu'un promoteur dépose son dossier.", "doc")}</td></tr>`}
+      </tbody></table></div></div>
+    <div class="card fade sec-gap" id="demDet" hidden></div>`;
+  $("#demF").onchange = (e) => { DEM_FILTRE = e.target.value; demandesView(); };
+  document.querySelectorAll("[data-dem]").forEach((b) => b.onclick = () => demandeDetail(b.dataset.dem));
+  if (ouvrir) demandeDetail(ouvrir);
+}
+function demandeDetail(ref) {
+  const d = DEM.demandes.find((x) => x.reference === ref); if (!d) return;
+  const v = d.donnees, box = $("#demDet");
+  const ligne = (k, val) => `<div class="li"><span class="muted">${k}</span><b style="text-align:end">${val || "—"}</b></div>`;
+  const joints = new Set((v.pieces || []).map((p) => p.piece));
+  box.hidden = false;
+  box.innerHTML = `<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0">${ic("doc")}${esc(d.reference)}</h2>${badge(DEM.statuts[d.statut], DEM_CLS[d.statut])}</div>
+    <p class="sub">${esc(DEM_ORIG[d.origine] || d.origine)} · reçue ${when(d.ts)}${d.maj && d.maj !== d.ts ? ` · mise à jour ${when(d.maj)}` : ""}</p>
+    <div class="grid g2" style="gap:14px">
+      <div><h3 class="field-l">Société et contact</h3><div class="list" style="font-size:13px">
+        ${ligne("Raison sociale", esc(v.raison_sociale))}${ligne("Représentant légal", esc(v.representant_legal))}${ligne("Matricule fiscal", esc(v.matricule_fiscal))}
+        ${ligne("Téléphone", v.telephone ? `<a href="tel:${esc(v.telephone.replace(/[^\d+]/g, ""))}">${esc(v.telephone)}</a>` : "")}
+        ${ligne("E-mail", v.email ? `<a href="mailto:${esc(v.email)}">${esc(v.email)}</a>` : "")}${ligne("Adresse", esc(v.adresse))}</div></div>
+      <div><h3 class="field-l">Terrain et projet</h3><div class="list" style="font-size:13px">
+        ${ligne("Zone", v.zone ? esc(`${v.zone.nom}${v.zone.gouvernorat ? " (" + v.zone.gouvernorat + ")" : ""}`) : "")}
+        ${ligne("Lot", v.lot ? esc(`Lot ${v.lot.numero} — ${dtn(v.lot.superficie_m2)} m²`) : "")}
+        ${ligne("Superficie demandée", v.superficie_demandee_m2 ? dtn(v.superficie_demandee_m2) + " m²" : "")}${ligne("Secteur", esc(v.secteur))}
+        ${ligne("Emplois prévus", dtn(v.emplois_prevus))}${ligne("Investissement", v.investissement_dt ? dtn(v.investissement_dt) + " DT" : "")}</div></div>
+    </div>
+    ${v.description ? `<h3 class="field-l">Description du projet</h3><p style="white-space:pre-wrap;margin:0">${esc(v.description)}</p>` : ""}
+    <h3 class="field-l">Pièces du dossier</h3>
+    <div class="list" style="font-size:13px">
+      ${(v.pieces || []).map((p) => `<div class="li"><span>${ic("check")} ${esc(p.piece)} <span class="muted">· ${esc(p.nom)} · ${(p.taille / 1048576).toFixed(1)} Mo</span></span>
+        <button class="btn ghost sm" data-piece="${esc(p.fichier)}">${ic("eye")}Ouvrir</button></div>`).join("")}
+      ${(v.pieces_a_joindre || []).filter((p) => !joints.has(p)).map((p) => `<div class="li"><span class="muted">${ic("x")} ${esc(p)}</span><span class="muted">non jointe</span></div>`).join("")}
+    </div>
+    <h3 class="field-l">Suivi par l'AFI</h3>
+    <div class="grid g2" style="gap:10px;align-items:end">
+      <div><label class="field-l" for="demSt" style="margin-top:0">Statut</label><select class="in" id="demSt">${Object.entries(DEM.statuts).map(([k, l]) => `<option value="${k}" ${k === d.statut ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+      <div class="row"><button class="btn" id="demSave">${ic("check")}Enregistrer</button></div>
+    </div>
+    <label class="field-l" for="demNote">Note interne (non visible par le promoteur)</label><textarea class="in" id="demNote" rows="3">${esc(d.note || "")}</textarea>
+    <h3 class="field-l">Historique</h3>
+    <div class="list" style="font-size:12.5px">${(d.historique || []).slice().reverse().map((h) => `<div class="li"><span>${badge(DEM.statuts[h.statut] || h.statut, DEM_CLS[h.statut] || "pill-grey")} <span class="muted">par ${esc(h.par === "AFI" ? "un agent de l'AFI" : "le promoteur")}</span>${h.note ? `<div class="muted" style="margin-top:4px">${esc(h.note)}</div>` : ""}</span><span class="muted">${when(h.ts)}</span></div>`).join("") || empty("Aucun historique.")}</div>`;
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  box.querySelectorAll("[data-piece]").forEach((b) => b.onclick = async () => {
+    const w = window.open("", "_blank");
+    const r = await fetch(`/api/admin/demandes/${encodeURIComponent(ref)}/pieces/${encodeURIComponent(b.dataset.piece)}`, { headers: { "X-Admin-Token": TOKEN } });
+    if (!r.ok) { if (w) w.close(); toast("Pièce introuvable."); return; }
+    const url = URL.createObjectURL(await r.blob());
+    if (w) w.location = url; else location.assign(url);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+  $("#demSave").onclick = async () => {
+    $("#demSave").disabled = true;
+    const r = await api(`/api/admin/demandes/${encodeURIComponent(ref)}`, { method: "POST", body: JSON.stringify({ statut: $("#demSt").value, note: $("#demNote").value }) });
+    if (!r.demande) { toast("Enregistrement impossible."); $("#demSave").disabled = false; return; }
+    toast("Suivi enregistré."); demandesView(ref);
+  };
+}
+
+async function registreView() {
+  const r = await api("/api/nejah/registre"); REG = r; const s = r.synthese;
+  setNejahCount(s.critiques);
+  $("#main").innerHTML = page("Registre des marchés", "Saisie et mise à jour des marchés de l'AFI, dans la base de Nejah. Chaque mise à jour est datée et conservée (historique de l'avancement, ordres de service, réceptions). Le tableau de bord DG, la discussion avec Nejah et les synthèses de Dalila utilisent exactement ces données.",
+    `<button class="btn ghost" onclick="show('nejahreg')">${ic("refresh")}Actualiser</button><button class="btn ghost" onclick="show('nejahdg')">${ic("chart")}Tableau de bord DG</button><button class="btn" id="mpNew">${ic("check")}Ajouter un marché</button>`) + `
+    <div class="card fade reg-sum">
+      <span><b>${s.n}</b> marchés et lots</span><span><b>${s.en_execution}</b> en exécution</span>
+      <span class="t-red"><b>${s.critiques}</b> critiques</span><span class="t-yellow"><b>${s.vigilance}</b> en vigilance</span>
+      ${s.demo ? `<span class="muted"><b>${s.demo}</b> de démonstration (fictifs, exclus des montants)</span>` : ""}
+    </div>
+    ${s.demo ? `<div class="card fade mp-demo sec-gap"><b>Données de démonstration.</b> Les marchés DEMO-… sont fictifs : ajoutez les marchés réels de l'AFI ici, ou importez le tableau de suivi (scripts de Nejah), puis supprimez les marchés de démonstration.</div>` : ""}
+    <div class="card fade sec-gap"><h2>${ic("target")}Du plus urgent au moins urgent</h2>
+      <p class="sub">Niveaux calculés par le moteur de règles de Nejah (décret n° 2014-1039, CCAG, pièces du marché). Écart = part du délai écoulée moins avancement réalisé.</p>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Marché</th><th>Avancement / délai écoulé</th><th>Payé</th><th>Écart</th><th>État</th><th></th></tr></thead><tbody>
+      ${r.marches.length ? r.marches.map((m) => { const [lab, cls] = NIV_NJ[m.niveau]; const exec = m.statut != null; return `<tr>
+        <td><div style="font-weight:700">${esc(m.reference)} ${m.demo ? badge("démo", "pill-grey") : ""}</div><div class="muted" style="max-width:380px">${esc(m.objet)}</div>
+          <div class="muted" style="font-size:12px">${[m.titulaire, r.natures[m.nature], m.montant != null ? dtf(m.montant) : null].filter(Boolean).map(esc).join(" · ")}</div></td>
+        <td style="min-width:170px">${exec ? `<div class="mp-bar"><span class="mp-t" style="width:${Math.min(100, m.delai_ecoule || 0)}%"></span><span class="mp-p ${cls}" style="width:${Math.min(100, m.physique || 0)}%"></span></div>
+          <div class="muted" style="font-size:12px;margin-top:4px">${pct(m.physique)} réalisé · ${pct(m.delai_ecoule)} du délai${m.date_situation ? ` · au ${new Date(m.date_situation).toLocaleDateString("fr-FR")}` : ""}</div>` : `<span class="muted">${esc(m.phase_libelle)}</span>`}</td>
+        <td style="white-space:nowrap">${pct(m.financier)}</td>
+        <td style="white-space:nowrap"><b>${m.ecart > 0 ? Math.round(m.ecart) + " pts" : "—"}</b></td>
+        <td>${badge(lab, cls)}<div class="muted" style="font-size:12px;margin-top:4px">${esc(m.phase_libelle)}</div>
+          ${m.alertes.length ? `<details class="reg-al"><summary>${m.alertes.length} alerte${m.alertes.length > 1 ? "s" : ""}</summary>${m.alertes.map((a) => `<p>${esc(a)}</p>`).join("")}</details>` : ""}</td>
+        <td><button class="btn ghost sm" data-mp="${m.id}">Modifier</button></td></tr>`; }).join("") : `<tr><td colspan="6">${empty("Aucun marché enregistré : ajoutez le premier.", "scale")}</td></tr>`}
+      </tbody></table></div></div>
+    <div class="card fade sec-gap" id="mpForm"></div>`;
+  $("#mpNew").onclick = () => mpForm(null, false);
+  document.querySelectorAll("[data-mp]").forEach((b) => b.onclick = () => mpForm(REG.marches.find((m) => m.id === +b.dataset.mp), false));
+  mpForm(null, true);
+}
+function mpForm(m, quiet) {
+  const v = m || { nature: "travaux", statut: "en_cours", date_commencement: "", physique: "", financier: "" };
+  const f = (id, label, val, type = "text", extra = "") => `<div><label class="field-l" for="${id}">${label}</label><input class="in" id="${id}" type="${type}" value="${esc(val ?? "")}" ${extra}></div>`;
+  const sel = (id, label, opts, val) => `<div><label class="field-l" for="${id}">${label}</label><select class="in" id="${id}">${Object.entries(opts).map(([k, l]) => `<option value="${k}" ${k === val ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
+  const statut = v.statut === "reception_definitive" ? "reception_provisoire" : (v.statut || "en_cours");
+  $("#mpForm").innerHTML = `<h2>${ic(m ? "check" : "upload")}${m ? `Mettre à jour ${esc(m.reference)}` : "Ajouter un marché"}</h2>
+    <p class="sub">${m ? "Saisissez l'avancement constaté : une nouvelle situation datée d'aujourd'hui est ajoutée, les précédentes restent dans l'historique. Le niveau d'alerte se recalcule seul." : "L'objet suffit pour commencer. Sans référence, Nejah en attribue une (AFI-année-numéro)."}</p>
+    <div class="grid g3" style="gap:10px">
+      ${f("mpRef", "Référence", m ? m.reference : "")}${f("mpTit", "Titulaire", v.titulaire)}${sel("mpNat", "Nature", REG.natures, v.nature || "travaux")}
+    </div>
+    ${f("mpObj", "Objet du marché *", v.objet)}
+    <div class="grid g3" style="gap:10px">
+      ${f("mpMt", "Montant du contrat (DT TTC)", v.montant, "number", 'min="0" step="0.001"')}${f("mpDeb", "Ordre de service de commencement", v.date_commencement, "date")}${f("mpDur", "Délai contractuel (jours)", v.duree_j, "number", 'min="1" step="1"')}
+      ${f("mpPhy", "Avancement physique constaté (%)", v.physique, "number", 'min="0" max="100" step="0.1"')}${f("mpFin", "Avancement financier (%)", v.financier, "number", 'min="0" max="100" step="0.1"')}
+      ${sel("mpSt", "Statut d'exécution", REG.statuts, statut)}
+    </div>
+    ${f("mpObs", "Situation / observation (suivi AFI)", v.situation)}
+    <p class="sub" style="margin-top:8px">« Arrêté » ajoute un ordre de service d'arrêt daté d'aujourd'hui (délai suspendu) ; revenir à « En cours » ajoute l'ordre de reprise ; « Réception provisoire » enregistre la réception.</p>
+    <div class="row" style="margin-top:14px"><button class="btn" id="mpSave">${ic("check")}Enregistrer</button>
+      ${m ? `<button class="btn ghost" id="mpCancel">Annuler</button><button class="btn danger" id="mpDel">${ic("x")}Supprimer</button>` : ""}</div>`;
+  const num = (id) => { const x = $(id).value; return x === "" ? null : +x; };
+  $("#mpSave").onclick = async () => {
+    const body = { reference: $("#mpRef").value.trim() || null, titulaire: $("#mpTit").value.trim() || null, nature: $("#mpNat").value, objet: $("#mpObj").value.trim(),
+      montant: num("#mpMt"), date_commencement: $("#mpDeb").value || null, duree_j: num("#mpDur"), physique: num("#mpPhy"), financier: num("#mpFin"),
+      situation: $("#mpObs").value.trim() || null, statut: $("#mpSt").value };
+    if (!body.objet) { toast("Indiquez l'objet du marché."); $("#mpObj").focus(); return; }
+    if (!body.date_commencement) delete body.statut;          // pas encore commencé : pas d'événement d'exécution
+    if (!body.reference) delete body.reference;
+    if (m && m.statut === "reception_definitive") delete body.statut;
+    $("#mpSave").disabled = true;
+    try {
+      const r = await api(m ? `/api/nejah/registre/${m.id}` : "/api/nejah/registre", { method: "POST", body: JSON.stringify(body) });
+      if (!r.marche) { alert(typeof r.detail === "string" ? r.detail : "Vérifiez les valeurs : pourcentages entre 0 et 100, délai en jours supérieur à 0, montant positif."); return; }
+      toast(m ? "Marché mis à jour." : `Marché ${r.marche.reference} ajouté.`); show("nejahreg");
+    } finally { const b = $("#mpSave"); if (b) b.disabled = false; }
+  };
+  if (m) {
+    $("#mpCancel").onclick = () => mpForm(null, true);
+    $("#mpDel").onclick = async () => { if (!confirm(`Supprimer définitivement le marché ${m.reference} et tout son historique (situations, ordres de service, décomptes, réceptions) ?`)) return;
+      await api(`/api/nejah/registre/${m.id}/supprimer`, { method: "POST" }); toast("Marché supprimé."); show("nejahreg"); };
+  }
+  if (!quiet) $("#mpForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ---------------------------------------------------------------- vitrines 3D des lots
+const VIT = { zone: null, lot: null, zones: [], lots: [], meta: null };
+async function upload(path, fd) {
+  const r = await fetch(path, { method: "POST", headers: { "X-Admin-Token": TOKEN }, body: fd });
+  if (r.status === 401) { logout("Code d'accès incorrect."); throw new Error("401"); }
+  return r.json();
+}
+async function vitrinesView() {
+  const [list, zones] = await Promise.all([api("/api/admin/vitrines"), fetch("/api/zones").then((r) => r.json())]);
+  VIT.meta = list; VIT.zones = zones.filter((z) => z.lots_disponibles > 0).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  const TYPES = list.types;
+  $("#main").innerHTML = page("Vitrines 3D des lots", "Ajoutez des photos à un lot : sur la carte publique, il apparaît en violet 📷 et son clic ouvre la maquette 3D, les pastilles par espace et la galerie. Formats : JPEG, PNG, WebP (8 Mo maximum).") + `
+    <div class="grid g12">
+      <div class="card fade"><h2>${ic("cube")}1. Choisir un lot</h2><p class="sub">Zone industrielle, puis lot disponible.</p>
+        <label class="field-l" for="vZone">Zone</label><select class="in" id="vZone"><option value="">— Choisir une zone —</option>${VIT.zones.map((z) =>
+          `<option value="${z.id}">${esc(z.nom)} · ${z.lots_disponibles} lots</option>`).join("")}</select>
+        <label class="field-l" for="vLot">Lot</label><select class="in" id="vLot" disabled><option>— Choisir d'abord une zone —</option></select>
+        <h2 class="sec-gap" style="margin-top:22px">${ic("eye")}Lots déjà en vitrine</h2>
+        ${list.vitrines.length ? `<div class="list">${list.vitrines.map((v) => `<div class="li"><div><div class="q">Lot ${esc(v.numero)} · ${esc(v.zone || "")}</div>
+          <div class="m">${badge(`${v.photos} photo${v.photos > 1 ? "s" : ""}`, "pill-blue")}${v.modele ? badge("Modèle 3D", "pill-ok") : ""}${v.type ? `<span>${esc(TYPES[v.type] || v.type)}</span>` : ""}</div></div>
+          <div class="row"><button class="btn ghost sm" data-edit="${v.lot_id}" data-zone="${v.zone_id}">Modifier</button><a class="btn ghost sm" href="/?lot=${v.lot_id}" target="_blank" rel="noopener">${ic("map")}Voir</a></div></div>`).join("")}</div>`
+          : empty("Aucun lot en vitrine pour l'instant.", "cube")}
+      </div>
+      <div class="card fade" id="vEdit">${empty("Choisissez une zone et un lot pour ajouter des photos.", "cube")}</div>
+    </div>`;
+  $("#vZone").onchange = () => pickZone(+$("#vZone").value);
+  document.querySelectorAll("[data-edit]").forEach((b) => b.onclick = async () => {
+    $("#vZone").value = b.dataset.zone; await pickZone(+b.dataset.zone); $("#vLot").value = b.dataset.edit; pickLot(+b.dataset.edit); });
+}
+async function pickZone(id) {
+  VIT.zone = id; const sel = $("#vLot");
+  if (!id) { sel.disabled = true; return; }
+  const plan = await (await fetch(`/api/zones/${id}/lots`)).json();
+  VIT.lots = plan.lots.sort((a, b) => String(a.numero).localeCompare(String(b.numero), "fr", { numeric: true }));
+  sel.disabled = false;
+  sel.innerHTML = `<option value="">— Choisir un lot —</option>` + VIT.lots.map((l) =>
+    `<option value="${l.id}">${l.vitrine ? "📷 " : ""}Lot ${esc(l.numero)} · ${l.superficie_m2.toLocaleString("fr-FR")} m²${l.geom ? "" : " · hors plan"}</option>`).join("");
+  sel.onchange = () => pickLot(+sel.value);
+}
+async function pickLot(id) {
+  VIT.lot = id; const box = $("#vEdit");
+  if (!id) { box.innerHTML = empty("Choisissez un lot.", "cube"); return; }
+  const lot = VIT.lots.find((l) => l.id === id) || {};
+  const v = await (await fetch(`/api/lots/${id}/vitrine`)).json();
+  const E = VIT.meta.espaces, T = VIT.meta.types;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="margin:0">${ic("cube")}Lot ${esc(lot.numero)} · ${(lot.superficie_m2 || 0).toLocaleString("fr-FR")} m²</h2>
+      ${lot.geom ? badge("Maquette 3D automatique", "pill-ok", "check") : badge("Hors plan : photos seulement", "pill-mid")}</div>
+    <h2 class="sec-gap" style="margin-top:20px">2. Présentation</h2><p class="sub">Ce que voit l'investisseur dans la fiche du lot.</p>
+    <div class="grid g21" style="gap:10px"><input class="in" id="vTitre" placeholder="Titre (ex. Usine clé en main 2 400 m²)" value="${esc(v.titre || "")}">
+      <select class="in" id="vType">${Object.entries(T).map(([k, l]) => `<option value="${k}" ${k === v.type ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
+    <textarea id="vDesc" rows="3" style="margin-top:10px;font-family:inherit" placeholder="Description visible par l'investisseur">${esc(v.description || "")}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sm" id="vSave">${ic("check")}Enregistrer</button></div>
+    <h2 class="sec-gap" style="margin-top:22px">3. Photos</h2><p class="sub">Choisissez l'espace, puis glissez vos photos.</p>
+    <div class="grid g2" style="gap:10px"><select class="in" id="vEsp">${Object.entries(E).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join("")}</select>
+      <input class="in" id="vLeg" placeholder="Légende (facultatif)"></div>
+    <label class="drop" id="vDrop"><input id="vFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      ${ic("upload")}<div><b>Glissez vos photos ici</b> ou cliquez pour choisir</div><span class="muted" id="vUp">Plusieurs photos possibles</span></label>
+    <div class="thumbs">${v.medias.map((m) => `<div class="thumb"><img src="${esc(m.url)}" alt="" loading="lazy"><div class="t-b">
+      <select class="in" data-esp="${m.id}">${Object.entries(E).map(([k, l]) => `<option value="${k}" ${k === m.espace ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
+      <input class="in" data-leg="${m.id}" value="${esc(m.legende || "")}" placeholder="Légende">
+      <button class="btn danger sm" data-del="${m.id}">${ic("x")}Supprimer</button></div></div>`).join("")}</div>
+    <h2 class="sec-gap" style="margin-top:22px">4. Modèle 3D (facultatif)</h2>
+    <p class="sub">Sans fichier, la carte construit une maquette en coupe adaptée à la parcelle. Un fichier GLB la remplace.</p>
+    <div class="row">${v.modele_url ? `${badge("Modèle 3D en place", "pill-ok", "check")}<button class="btn ghost sm" id="vGlbDel">Retirer</button>` : ""}
+      <input id="vGlb" type="file" accept=".glb,model/gltf-binary" class="in" style="max-width:260px"><button class="btn ghost sm" id="vGlbUp">${ic("upload")}Envoyer</button></div>
+    <div class="row" style="margin-top:20px"><a class="btn" href="/?lot=${id}" target="_blank" rel="noopener">${ic("map")}Voir le lot sur la carte</a></div>`;
+  const refresh = () => pickLot(id);
+  $("#vSave").onclick = async () => {
+    const fd = new FormData(); fd.append("titre", $("#vTitre").value); fd.append("type", $("#vType").value); fd.append("description", $("#vDesc").value);
+    await upload(`/api/admin/lots/${id}/vitrine`, fd); toast("Présentation enregistrée.");
+  };
+  const send = async (files) => {
+    if (!files.length) return;
+    const fd = new FormData(); [...files].forEach((f) => fd.append("fichiers", f));
+    fd.append("espace", $("#vEsp").value); fd.append("legende", $("#vLeg").value);
+    $("#vUp").textContent = `Envoi de ${files.length} photo(s)…`;
+    const r = await upload(`/api/admin/lots/${id}/medias`, fd);
+    toast(`${r.ajoutees.length} photo(s) ajoutée(s)` + (r.refus.length ? ` · ${r.refus.length} refusée(s)` : ""));
+    if (r.refus.length) alert("Photos refusées :\n" + r.refus.map((x) => `${x.fichier} : ${x.raison}`).join("\n"));
+    refresh();
+  };
+  $("#vFiles").onchange = (e) => send(e.target.files);
+  const dz = $("#vDrop");
+  dz.ondragover = (e) => { e.preventDefault(); dz.classList.add("over"); };
+  dz.ondragleave = () => dz.classList.remove("over");
+  dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove("over"); send(e.dataTransfer.files); };
+  document.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+    if (!confirm("Supprimer cette photo de la vitrine ?")) return;
+    await api(`/api/admin/medias/${b.dataset.del}/supprimer`, { method: "POST" }); toast("Photo supprimée."); refresh(); });
+  document.querySelectorAll("[data-esp]").forEach((s) => s.onchange = async () => { await api(`/api/admin/medias/${s.dataset.esp}`, { method: "POST", body: JSON.stringify({ espace: s.value }) }); toast("Espace modifié."); });
+  document.querySelectorAll("[data-leg]").forEach((s) => s.onchange = async () => { await api(`/api/admin/medias/${s.dataset.leg}`, { method: "POST", body: JSON.stringify({ legende: s.value }) }); toast("Légende enregistrée."); });
+  $("#vGlbUp").onclick = async () => {
+    const f = $("#vGlb").files[0]; if (!f) return;
+    const fd = new FormData(); fd.append("fichier", f);
+    const r = await upload(`/api/admin/lots/${id}/modele`, fd);
+    if (r.error) alert(r.error); else { toast("Modèle 3D envoyé."); refresh(); }
+  };
+  const del = $("#vGlbDel"); if (del) del.onclick = async () => { await api(`/api/admin/lots/${id}/modele/retirer`, { method: "POST" }); toast("Modèle 3D retiré."); refresh(); };
+}
+
+// ---------------------------------------------------------------- Nejah
+async function nejahView(vue) {
+  if (!window.NejahDashboard) {   // page ouverte sans l'application React (ex. /static/admin.html)
+    $("#main").innerHTML = page("Nejah", "Nejah s'affiche dans l'Espace AFI de l'application : ouvrez la page /admin.") +
+      `<div class="card"><a class="btn" href="/admin#${vue === "dg" ? "nejahdg" : "nejah"}">Ouvrir l'Espace AFI</a></div>`;
+    return;
+  }
+  const el = document.createElement("div");
+  el.className = "nejah-slot";
+  $("#main").replaceChildren(el);
+  await window.NejahDashboard.mount(el, { vue, onVue: (v) => show(v === "dg" ? "nejahdg" : "nejah") });
+}
+
+// ---------------------------------------------------------------- démarrage
+if (TOKEN) {
+  fetch("/api/admin/moteurs", { headers: { "X-Admin-Token": TOKEN } }).then((r) => r.status === 401 ? logout() : enter()).catch(() => logout());
+} else { $("#token").focus(); }
+</script>
+</body>
+</html>

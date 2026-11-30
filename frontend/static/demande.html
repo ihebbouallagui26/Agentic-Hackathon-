@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déposer ma demande — AFI</title>
+<meta name="description" content="Déposez en ligne votre demande d'acquisition d'un lot industriel auprès de l'Agence Foncière Industrielle.">
+<link rel="icon" href="/static/img/dalila.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #17598B; --blue: #0A6FA9; --orange: #E94E1B; --green: #008D36; --red: #C62828;
+  --bg: #F4F7FA; --panel: #FFFFFF; --s2: #F1F5F9; --tx: #14263A; --tx2: #4A5B6D; --tx3: #6B7C8E; --line: #E1E8EF; --line2: #C9D5E1;
+  --f-title: "Montserrat", Arial, sans-serif; --f-text: "Source Sans 3", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1824; --panel: #142231; --s2: #1A2B3D; --tx: #E7EEF5; --tx2: #B6C4D2; --tx3: #8FA1B3; --line: #24384C; --line2: #34506A; --navy: #4FA3DD; --blue: #4FA3DD; } }
+:root[data-theme="dark"] { --bg: #0E1824; --panel: #142231; --s2: #1A2B3D; --tx: #E7EEF5; --tx2: #B6C4D2; --tx3: #8FA1B3; --line: #24384C; --line2: #34506A; --navy: #4FA3DD; --blue: #4FA3DD; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.5 var(--f-text); }
+a { color: var(--blue); }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.top .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tx); font: 700 15px var(--f-title); }
+.top .brand img { height: 34px; width: auto; }
+.top nav { margin-inline-start: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--tx2); font: 600 13.5px var(--f-title); padding: 7px 12px; border-radius: 10px; }
+.top nav a:hover { background: var(--s2); color: var(--tx); }
+.top nav a[aria-current="page"] { background: var(--navy); color: #fff; }
+main { max-width: 860px; margin: 0 auto; padding: 26px 16px 60px; }
+h1 { font: 800 clamp(22px, 4vw, 30px)/1.2 var(--f-title); margin: 0 0 6px; color: var(--navy); }
+.lead { color: var(--tx2); margin: 0 0 18px; }
+.note { display: flex; gap: 10px; align-items: flex-start; background: rgba(10,111,169,.08); border: 1px solid rgba(10,111,169,.25); border-radius: 12px; padding: 10px 14px; font-size: 14px; color: var(--tx2); margin-bottom: 18px; }
+.note b { color: var(--tx); }
+fieldset { border: 1px solid var(--line); background: var(--panel); border-radius: 16px; padding: 16px 18px 18px; margin: 0 0 16px; }
+legend { font: 700 15px var(--f-title); padding: 0 6px; color: var(--tx); }
+legend span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-inline-end: 8px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12.5px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.full { grid-column: 1 / -1; }
+label { display: block; font-size: 13px; font-weight: 600; color: var(--tx2); margin-bottom: 4px; }
+label .req { color: var(--orange); }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 10px; background: var(--panel); color: var(--tx); font: 15px var(--f-text); }
+textarea { min-height: 84px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+[aria-invalid="true"] { border-color: var(--red) !important; box-shadow: 0 0 0 3px rgba(198,40,40,.12); }
+.err { color: var(--red); font-size: 12.5px; margin-top: 3px; }
+.err:empty { display: none; }
+.hint { color: var(--tx3); font-size: 12.5px; margin-top: 3px; }
+.lot-info { font-size: 13px; color: var(--tx2); margin-top: 6px; }
+.pieces { display: grid; gap: 8px; }
+.piece { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px dashed var(--line2); border-radius: 12px; }
+.piece b { font-size: 14px; display: block; }
+.piece small { color: var(--tx3); font-size: 12.5px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.piece.ok { border-style: solid; border-color: rgba(0,141,54,.45); background: rgba(0,141,54,.05); }
+.piece.ok small { color: var(--green); }
+.pick { position: relative; overflow: hidden; display: inline-block; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line2); font: 600 13px var(--f-title); cursor: pointer; background: var(--s2); color: var(--tx); white-space: nowrap; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.pick:focus-within { outline: 2px solid var(--blue); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--tx2); font-weight: 500; }
+.check input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 22px; font: 700 15px var(--f-title); cursor: pointer; background: var(--orange); color: #fff; box-shadow: 0 8px 20px rgba(233,78,27,.22); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--line2); box-shadow: none; }
+.status { font-size: 14px; color: var(--tx2); }
+.status.bad { color: var(--red); }
+.done { background: var(--panel); border: 1px solid rgba(0,141,54,.4); border-radius: 18px; padding: 22px; }
+.done h2 { font: 800 22px var(--f-title); color: var(--green); margin: 0 0 8px; }
+.ref { display: inline-block; font: 800 20px var(--f-title); letter-spacing: .5px; padding: 8px 14px; border-radius: 12px; background: var(--s2); margin: 6px 0 14px; }
+.done ol { padding-inline-start: 20px; color: var(--tx2); }
+.done li { margin: 4px 0; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .top { padding: 8px 16px; }
+  .top .brand span { display: none; }
+  .top nav a { padding: 6px 9px; font-size: 12.5px; }
+  .piece { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/static/img/logo-afi.png" alt="AFI — Agence Foncière Industrielle"><span>Agence Foncière Industrielle</span></a>
+  <nav aria-label="Navigation">
+    <a href="/">Accueil</a>
+    <a href="/carte">Carte et Dalila</a>
+    <a href="/demande" aria-current="page">Déposer ma demande</a>
+  </nav>
+</header>
+
+<main>
+  <div id="formView">
+    <h1>Déposer ma demande d'acquisition</h1>
+    <p class="lead">Demande d'achat d'un lot industriel auprès de l'AFI. Votre dossier est enregistré et transmis aux agents de l'AFI, qui l'examinent puis vous recontactent.</p>
+    <div class="note" id="fromChat" hidden></div>
+
+    <form id="f" novalidate>
+      <fieldset>
+        <legend><span>1</span>Le terrain</legend>
+        <div class="grid">
+          <div><label for="zone_id">Zone industrielle <span class="req">*</span></label><select id="zone_id" name="zone_id" required><option value="">Chargement…</option></select><div class="err" id="e-zone_id"></div></div>
+          <div><label for="lot_id">Lot souhaité</label><select id="lot_id" name="lot_id"><option value="">Choisissez d'abord une zone</option></select><div class="err" id="e-lot_id"></div></div>
+          <div class="full lot-info" id="zoneInfo"></div>
+          <div><label for="superficie_demandee_m2">Superficie demandée (m²) <span class="req">*</span></label><input id="superficie_demandee_m2" name="superficie_demandee_m2" inputmode="numeric"><div class="err" id="e-superficie_demandee_m2"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span>Le projet</legend>
+        <div class="grid">
+          <div><label for="secteur">Secteur d'activité <span class="req">*</span></label><input id="secteur" name="secteur" placeholder="ex. agroalimentaire"><div class="err" id="e-secteur"></div></div>
+          <div><label for="emplois_prevus">Emplois prévus <span class="req">*</span></label><input id="emplois_prevus" name="emplois_prevus" inputmode="numeric"><div class="err" id="e-emplois_prevus"></div></div>
+          <div><label for="investissement_dt">Investissement (DT) <span class="req">*</span></label><input id="investissement_dt" name="investissement_dt" inputmode="numeric"><div class="err" id="e-investissement_dt"></div></div>
+          <div class="full"><label for="description">Description du projet</label><textarea id="description" name="description" placeholder="Activité, production prévue, besoins particuliers (eau, électricité, accès poids lourds…)"></textarea><div class="err" id="e-description"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span>La société</legend>
+        <div class="grid">
+          <div><label for="raison_sociale">Raison sociale <span class="req">*</span></label><input id="raison_sociale" name="raison_sociale" autocomplete="organization"><div class="err" id="e-raison_sociale"></div></div>
+          <div><label for="representant_legal">Représentant légal <span class="req">*</span></label><input id="representant_legal" name="representant_legal" autocomplete="name" placeholder="Prénom et nom"><div class="err" id="e-representant_legal"></div></div>
+          <div><label for="matricule_fiscal">Matricule fiscal</label><input id="matricule_fiscal" name="matricule_fiscal"><div class="err" id="e-matricule_fiscal"></div></div>
+          <div><label for="adresse">Adresse</label><input id="adresse" name="adresse" autocomplete="street-address"><div class="err" id="e-adresse"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span>Vos coordonnées</legend>
+        <div class="grid">
+          <div><label for="telephone">Téléphone <span class="req">*</span></label><input id="telephone" name="telephone" type="tel" autocomplete="tel" placeholder="+216 …"><div class="err" id="e-telephone"></div></div>
+          <div><label for="email">E-mail <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email"><div class="err" id="e-email"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span>Les pièces du dossier</legend>
+        <p class="hint" style="margin:0 0 10px">PDF, JPG ou PNG, 5 Mo au plus par fichier. La demande d'acquisition est obligatoire ; les autres pièces peuvent être apportées plus tard au bureau d'ordre de l'AFI.</p>
+        <div class="pieces" id="pieces"></div>
+        <div class="err" id="e-pieces"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>6</span>Confirmation</legend>
+        <label class="check"><input type="checkbox" id="atteste"> J'atteste que les informations fournies sont exactes et j'accepte qu'elles soient traitées par l'AFI pour l'examen de ma demande.</label>
+        <div class="err" id="e-atteste"></div>
+        <div class="actions" style="margin-top:14px">
+          <button class="btn" type="submit" id="send">Déposer ma demande</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+
+  <div id="doneView" hidden>
+    <div class="done" tabindex="-1" id="done">
+      <h2>Votre demande est déposée</h2>
+      <p>Elle est enregistrée et transmise aux agents de l'AFI. Gardez votre référence :</p>
+      <div class="ref" id="ref"></div>
+      <p><b>Et ensuite ?</b></p>
+      <ol id="next"></ol>
+      <div class="actions"><a class="btn ghost" href="/carte" style="text-decoration:none">Retour à la carte</a><button class="btn ghost" type="button" onclick="window.print()">Imprimer le récapitulatif</button></div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (n) => Number(n).toLocaleString("fr-FR");
+const CHAMPS = ["superficie_demandee_m2", "secteur", "emplois_prevus", "investissement_dt", "description", "raison_sociale",
+  "representant_legal", "matricule_fiscal", "adresse", "telephone", "email"];
+const OBLIG = { zone_id: "Zone", superficie_demandee_m2: "Superficie demandée", secteur: "Secteur d'activité", emplois_prevus: "Emplois prévus",
+  investissement_dt: "Investissement", raison_sociale: "Raison sociale", representant_legal: "Représentant légal", telephone: "Téléphone", email: "E-mail" };
+let OPT = null, PIECES = [], brouillon = null;
+const files = {};      // index de pièce -> File
+
+// brouillon confirmé dans le chat de Dalila (même navigateur) : on reprend ce qui a été saisi
+try { brouillon = JSON.parse(localStorage.getItem("dalila_demande_brouillon") || "null"); } catch { brouillon = null; }
+if (brouillon && Date.now() - (brouillon.ts || 0) > 7 * 864e5) brouillon = null;
+function sessionId() {
+  try { const v = JSON.parse(sessionStorage.getItem("dalila_session") || "null"); if (v) return v; } catch {}
+  return (brouillon && brouillon.session_id) || "";
+}
+
+function fillZones() {
+  const sel = $("#zone_id");
+  sel.innerHTML = `<option value="">Choisissez une zone</option>` + OPT.zones.map((z) =>
+    `<option value="${z.id}">${esc(z.nom)} — ${esc(z.gouvernorat)}${z.lots.length ? ` (${z.lots.length} lot${z.lots.length > 1 ? "s" : ""} disponible${z.lots.length > 1 ? "s" : ""})` : " (aucun lot disponible)"}</option>`).join("");
+}
+function fillLots() {
+  const z = OPT.zones.find((x) => String(x.id) === $("#zone_id").value), sel = $("#lot_id");
+  if (!z) { sel.innerHTML = `<option value="">Choisissez d'abord une zone</option>`; $("#zoneInfo").textContent = ""; return; }
+  sel.innerHTML = `<option value="">${z.lots.length ? "Pas de lot précis (l'AFI vous proposera)" : "Aucun lot disponible actuellement"}</option>` +
+    z.lots.map((l) => `<option value="${l.id}">Lot ${esc(l.numero)} — ${nf(l.superficie_m2)} m²</option>`).join("");
+  $("#zoneInfo").innerHTML = `${z.developpement_regional ? "Zone de développement régional (intérieur)" : "Littoral ou Grand Tunis"}` +
+    (z.prix_dt_m2 ? ` · ${nf(z.prix_dt_m2)} DT/m²` : " · prix sur demande");
+}
+$("#zone_id").onchange = () => { fillLots(); setErr("zone_id", ""); };
+$("#lot_id").onchange = () => {
+  const z = OPT.zones.find((x) => String(x.id) === $("#zone_id").value);
+  const l = z && z.lots.find((x) => String(x.id) === $("#lot_id").value);
+  if (l && !$("#superficie_demandee_m2").value) $("#superficie_demandee_m2").value = l.superficie_m2;
+};
+
+function renderPieces() {
+  $("#pieces").innerHTML = PIECES.map((p, i) => `<div class="piece${files[i] ? " ok" : ""}" id="pc${i}">
+      <div><b>${esc(p)}${i === 0 ? ' <span style="color:var(--orange)">*</span>' : ""}</b><small>${files[i] ? "✓ " + esc(files[i].name) + " · " + (files[i].size / 1048576).toFixed(1) + " Mo" : "Aucun fichier"}</small></div>
+      <label class="pick">${files[i] ? "Changer" : "Joindre"}<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" data-i="${i}" aria-label="Joindre : ${esc(p)}"></label>
+    </div>`).join("");
+  document.querySelectorAll("#pieces input[type=file]").forEach((inp) => inp.onchange = () => {
+    const f = inp.files[0], i = +inp.dataset.i; if (!f) return;
+    if (f.size > OPT.max_piece_mo * 1048576) { setErr("pieces", `« ${f.name} » dépasse ${OPT.max_piece_mo} Mo.`); return; }
+    files[i] = f; setErr("pieces", ""); renderPieces();
+  });
+}
+
+function setErr(k, m) {
+  const e = $("#e-" + k), el = $("#" + k);
+  if (e) e.textContent = m || "";
+  if (el) m ? el.setAttribute("aria-invalid", "true") : el.removeAttribute("aria-invalid");
+}
+function showErrors(errs) {
+  [...Object.keys(OBLIG), ...CHAMPS, "lot_id", "pieces", "atteste"].forEach((k) => setErr(k, ""));
+  Object.entries(errs).forEach(([k, m]) => setErr(k, m));
+  const first = Object.keys(errs).map((k) => k === "pieces" ? $("#pieces input") : $("#" + k)).find(Boolean);
+  if (first) { first.focus(); first.scrollIntoView({ block: "center", behavior: "smooth" }); }
+}
+
+function prefill() {
+  if (!brouillon) return;
+  const c = brouillon.champs || {};
+  CHAMPS.forEach((k) => { if (c[k] != null && c[k] !== "") $("#" + k).value = c[k]; });
+  if (brouillon.zone_id && OPT.zones.some((z) => z.id === brouillon.zone_id)) {
+    $("#zone_id").value = brouillon.zone_id; fillLots();
+    if (brouillon.lot_id) { $("#lot_id").value = brouillon.lot_id; $("#lot_id").onchange(); }
+  }
+  if (brouillon.reference) {
+    $("#fromChat").hidden = false;
+    $("#fromChat").innerHTML = `<span>💬</span><span>Nous avons repris la demande préparée avec Dalila (référence <b>${esc(brouillon.reference)}</b>). Complétez vos coordonnées, joignez les pièces puis déposez : la même référence sera conservée.</span>`;
+  }
+}
+
+$("#f").onsubmit = async (e) => {
+  e.preventDefault();
+  const champs = {};
+  CHAMPS.forEach((k) => (champs[k] = $("#" + k).value.trim()));
+  champs.zone_id = $("#zone_id").value; champs.lot_id = $("#lot_id").value;
+  const errs = {};
+  Object.entries(OBLIG).forEach(([k, l]) => { if (!champs[k]) errs[k] = `${l} : champ obligatoire.`; });
+  if (champs.email && !/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(champs.email)) errs.email = "E-mail : adresse invalide.";
+  if (!files[0]) errs.pieces = "Pièces : joignez au moins la demande d'acquisition.";
+  if (!$("#atteste").checked) errs.atteste = "Cochez la case pour confirmer l'exactitude des informations.";
+  if (Object.keys(errs).length) { showErrors(errs); $("#status").textContent = "Vérifiez les champs signalés en rouge."; $("#status").className = "status bad"; return; }
+  showErrors({});
+  const fd = new FormData();
+  fd.append("champs", JSON.stringify(champs));
+  fd.append("session_id", sessionId());
+  fd.append("reference_chat", (brouillon && brouillon.reference) || "");
+  Object.keys(files).sort((a, b) => a - b).forEach((i) => { fd.append("pieces", PIECES[i]); fd.append("fichiers", files[i], files[i].name); });
+  $("#send").disabled = true; $("#status").className = "status"; $("#status").textContent = "Envoi du dossier…";
+  let res, r;
+  try { res = await fetch("/api/demandes", { method: "POST", body: fd }); r = await res.json(); } catch { r = null; }
+  $("#send").disabled = false;
+  if (!res || !r) { $("#status").className = "status bad"; $("#status").textContent = "Le dossier n'a pas pu être envoyé. Vérifiez votre connexion et réessayez."; return; }
+  if (res.status === 422 && r.erreurs) { showErrors(r.erreurs); $("#status").className = "status bad"; $("#status").textContent = "Vérifiez les champs signalés en rouge."; return; }
+  if (!res.ok || !r.reference) { $("#status").className = "status bad"; $("#status").textContent = (r && r.detail) || "Le dossier n'a pas pu être enregistré. Réessayez dans un instant."; return; }
+  try { localStorage.removeItem("dalila_demande_brouillon"); } catch {}
+  const z = OPT.zones.find((x) => String(x.id) === champs.zone_id);
+  const manquantes = PIECES.filter((p, i) => !files[i]);
+  $("#ref").textContent = r.reference;
+  $("#next").innerHTML = [
+    "Les agents de l'AFI examinent votre dossier ; ils vous contactent par téléphone ou par e-mail.",
+    manquantes.length ? `Pièces encore à fournir au bureau d'ordre de l'AFI : ${manquantes.map(esc).join(" · ")}.` : "Toutes les pièces demandées sont jointes.",
+    z && z.developpement_regional ? "Zone de développement régional : la fiche officielle de l'AFI demande aussi un dépôt au gouvernorat, à l'attention du président du comité régional de suivi des zones industrielles. La commission d'attribution de l'AFI se prononce ensuite." : "Le comité régional de suivi des zones industrielles donne son avis, puis la commission d'attribution de l'AFI se prononce.",
+    "Si la demande est retenue, une lettre d'attribution vous indique la superficie et le prix du lot (source : www.afi.nat.tn/fr/nos-services/).",
+  ].map((t) => `<li>${t}</li>`).join("");
+  $("#formView").hidden = true; $("#doneView").hidden = false; $("#done").focus(); window.scrollTo(0, 0);
+};
+
+fetch("/api/demande/options").then((r) => r.json()).then((o) => {
+  OPT = o; PIECES = o.pieces; fillZones(); renderPieces(); prefill();
+}).catch(() => { $("#zone_id").innerHTML = `<option value="">Zones indisponibles — réessayez plus tard</option>`; });
+</script>
+</body>
+</html>

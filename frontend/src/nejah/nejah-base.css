@@ -1,0 +1,381 @@
+/* Styles de Nejah (agent marchés publics), limités au conteneur .nejah-scope de l'Espace AFI.
+   Généré depuis le projet Nejah : les couleurs reprennent les variables de l'Espace AFI (thème clair et sombre). */
+.nejah-scope {
+  --bleu-nuit: #17598b;
+  --bleu: #0a6fa9;
+  --bleu-moyen: #2c89aa;
+  --cyan: #04b4e3;
+  --vert: #008d36;
+  --orange: #e94e1b;
+  --orange-fonce: #ce651b;
+  --jaune: #ffed00;
+  --gris-bleu: #e6e8f0;
+  --gris-clair: #d4dfe4;
+  --vert-pale: #e3ecd6;
+  --sable: #e0cbbd;
+  --texte: #1c2b39;
+  --texte-doux: #5b6b79;
+  --fond: #f4f7fa;
+  --blanc: #fff;
+  --ombre: 0 10px 30px -12px rgba(23, 89, 139, 0.25);
+  --rayon: 16px;
+  --police: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --police-ar: "Noto Kufi Arabic", "Monotype Koufi", Arial, sans-serif;
+}
+.nejah-scope * { box-sizing: border-box; }
+.nejah-scope[dir="rtl"] { font-family: var(--police-ar); }
+.nejah-scope :where(.contenu, .bulle.user) { unicode-bidi: plaintext; }
+.nejah-scope button { font: inherit; cursor: pointer; }
+.nejah-scope button:disabled { cursor: not-allowed; opacity: 0.55; }
+.nejah-scope .app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; overflow: hidden; }
+.nejah-scope .panneau {
+  background: var(--blanc);
+  border-inline-end: 1px solid var(--gris-bleu);
+  padding: 20px 18px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.nejah-scope .marque { display: flex; justify-content: center; padding-bottom: 6px; }
+.nejah-scope .logo { height: 92px; width: auto; }
+.nejah-scope .carte-nejah {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; border-radius: var(--rayon);
+  background: linear-gradient(135deg, var(--bleu-nuit), var(--bleu) 60%, var(--cyan));
+  color: #fff; box-shadow: var(--ombre);
+}
+.nejah-scope .carte-nejah img { width: 58px; height: 58px; border-radius: 50%; border: 3px solid rgba(255,255,255,.85); object-fit: cover; }
+.nejah-scope .carte-nejah strong { display: block; font-size: 1.25rem; letter-spacing: .3px; }
+.nejah-scope .carte-nejah span { font-size: .8rem; opacity: .9; }
+.nejah-scope .btn-nouvelle {
+  border: 1.5px dashed var(--bleu); background: transparent; color: var(--bleu);
+  border-radius: 12px; padding: 10px; font-weight: 700; transition: background .2s;
+}
+.nejah-scope .btn-nouvelle:hover { background: var(--gris-bleu); }
+.nejah-scope .panneau h3 { margin: 6px 4px 0; font-size: .75rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--texte-doux); }
+.nejah-scope .assistants { display: flex; flex-direction: column; gap: 10px; }
+.nejah-scope .assistant {
+  border: 1px solid var(--gris-bleu); border-radius: 14px; padding: 12px;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.nejah-scope .assistant.actif { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(4,180,227,.15); }
+.nejah-scope .assistant-titre { display: flex; gap: 10px; align-items: flex-start; }
+.nejah-scope .assistant-icone {
+  flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--gris-bleu); font-size: 1.2rem;
+}
+.nejah-scope .assistant:nth-child(1) .assistant-icone { background: var(--blue-bg); }
+.nejah-scope .assistant:nth-child(2) .assistant-icone { background: var(--vert-pale); }
+.nejah-scope .assistant:nth-child(3) .assistant-icone { background: var(--orange-bg); }
+.nejah-scope .assistant strong { font-size: .92rem; color: var(--bleu-nuit); }
+.nejah-scope .assistant p { margin: 2px 0 0; font-size: .78rem; color: var(--texte-doux); line-height: 1.35; }
+.nejah-scope .exemple {
+  display: block; width: 100%; text-align: start; margin-top: 8px;
+  border: none; background: var(--fond); border-radius: 10px; padding: 8px 10px;
+  font-size: .8rem; color: var(--texte); line-height: 1.35; transition: background .2s;
+}
+.nejah-scope .exemple span { color: var(--bleu); font-weight: 700; margin-inline-end: 4px; }
+.nejah-scope .exemple:hover:not(:disabled) { background: var(--gris-bleu); }
+.nejah-scope .principal { display: flex; flex-direction: column; min-width: 0; height: 100vh; position: relative; }
+.nejah-scope .barre {
+  display: flex; align-items: center; gap: 14px; padding: 14px 24px;
+  background: rgba(255,255,255,.85); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gris-bleu); z-index: 2;
+}
+.nejah-scope .btn-menu { display: none; border: none; background: none; font-size: 1.4rem; color: var(--bleu-nuit); }
+.nejah-scope .titre-barre { flex: 1; display: flex; align-items: baseline; gap: 10px; }
+.nejah-scope .titre-barre h1 { margin: 0; font-size: 1.35rem; color: var(--bleu-nuit); }
+.nejah-scope .decret { font-size: .75rem; color: var(--texte-doux); background: var(--gris-bleu); padding: 3px 9px; border-radius: 99px; }
+.nejah-scope .langues { display: flex; background: var(--gris-bleu); border-radius: 99px; padding: 3px; }
+.nejah-scope .langues button { border: none; background: none; padding: 5px 12px; border-radius: 99px; font-weight: 700; color: var(--texte-doux); }
+.nejah-scope .langues button.actif { background: var(--blanc); color: var(--bleu); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.nejah-scope .interrupteur { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--texte-doux); cursor: pointer; user-select: none; }
+.nejah-scope .interrupteur input { display: none; }
+.nejah-scope .glissiere { width: 36px; height: 20px; border-radius: 99px; background: var(--gris-clair); position: relative; transition: background .25s; }
+.nejah-scope .glissiere::after { content: ""; position: absolute; inset-inline-start: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--blanc); transition: inset-inline-start .25s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.nejah-scope .interrupteur.on { color: var(--vert); font-weight: 700; }
+.nejah-scope .interrupteur.on .glissiere { background: var(--vert); }
+.nejah-scope .interrupteur.on .glissiere::after { inset-inline-start: 18px; }
+.nejah-scope .bandeau-confidentiel { background: var(--vert); color: #fff; font-size: .82rem; padding: 7px 24px; text-align: center; }
+.nejah-scope .fil { flex: 1; overflow-y: auto; padding: 28px clamp(16px, 5vw, 72px) 12px; display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; }
+.nejah-scope .accueil { margin: auto; width: min(760px, 100%); text-align: center; position: relative; padding: 24px 0; animation: apparition .6s ease; }
+.nejah-scope .arcs {
+  position: absolute; inset: -40px 0 auto; height: 260px; z-index: -1; opacity: .5;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 54%, rgba(4,180,227,.18) 55%, transparent 58%),
+    radial-gradient(circle at 50% 100%, transparent 64%, rgba(0,141,54,.14) 65%, transparent 68%),
+    radial-gradient(circle at 50% 100%, transparent 74%, rgba(233,78,27,.12) 75%, transparent 78%),
+    radial-gradient(circle at 50% 100%, transparent 84%, rgba(255,237,0,.25) 85%, transparent 88%);
+}
+.nejah-scope .accueil-avatar { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 5px solid var(--blanc); box-shadow: var(--ombre); }
+.nejah-scope .accueil h2 { font-size: 1.9rem; color: var(--bleu-nuit); margin: 16px 0 6px; }
+.nejah-scope .accueil p { color: var(--texte-doux); line-height: 1.6; max-width: 560px; margin: 0 auto; }
+.nejah-scope .accueil-exemples { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 26px; }
+.nejah-scope .accueil-exemples button {
+  text-align: start; border: 1px solid var(--gris-bleu); background: var(--blanc); border-radius: 14px;
+  padding: 14px; font-size: .85rem; line-height: 1.4; color: var(--texte);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.nejah-scope .accueil-exemples button:hover { transform: translateY(-2px); box-shadow: var(--ombre); border-color: var(--cyan); }
+.nejah-scope .accueil-exemples button:nth-child(1) { border-top: 4px solid var(--bleu); }
+.nejah-scope .accueil-exemples button:nth-child(2) { border-top: 4px solid var(--vert); }
+.nejah-scope .accueil-exemples button:nth-child(3) { border-top: 4px solid var(--orange); }
+.nejah-scope .bulle { border-radius: 18px; padding: 12px 16px; line-height: 1.55; animation: apparition .35s ease; max-width: min(820px, 100%); }
+.nejah-scope .bulle.user {
+  align-self: flex-end; background: linear-gradient(135deg, var(--bleu), var(--bleu-nuit)); color: #fff;
+  border-end-end-radius: 4px; white-space: pre-wrap; max-width: min(640px, 85%);
+}
+.nejah-scope .bulle.erreur { align-self: center; background: var(--red-bg); color: #8a2b0c; font-size: .9rem; }
+.nejah-scope .ligne-nejah { display: flex; gap: 12px; align-items: flex-start; }
+.nejah-scope .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--blanc); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.nejah-scope .bulle.nejah { background: var(--blanc); border: 1px solid var(--gris-bleu); border-start-start-radius: 4px; box-shadow: 0 4px 18px -10px rgba(23,89,139,.35); flex: 1; }
+.nejah-scope .contenu > :first-child { margin-top: 0; }
+.nejah-scope .contenu > :last-child { margin-bottom: 0; }
+.nejah-scope .contenu h1, .nejah-scope .contenu h2, .nejah-scope .contenu h3 { color: var(--bleu-nuit); font-size: 1.02rem; margin: 14px 0 6px; }
+.nejah-scope .contenu strong { color: var(--bleu-nuit); }
+.nejah-scope .contenu table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .88rem; }
+.nejah-scope .contenu th { background: var(--gris-bleu); color: var(--bleu-nuit); text-align: start; }
+.nejah-scope .contenu th, .nejah-scope .contenu td { padding: 7px 10px; border: 1px solid var(--gris-clair); }
+.nejah-scope .contenu ul, .nejah-scope .contenu ol { padding-inline-start: 22px; }
+.nejah-scope .reflexion { display: flex; align-items: center; gap: 10px; color: var(--texte-doux); font-style: italic; flex: none; }
+.nejah-scope .points { display: inline-flex; gap: 4px; }
+.nejah-scope .points i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); animation: rebond 1.2s infinite ease-in-out; }
+.nejah-scope .points i:nth-child(2) { animation-delay: .15s; background: var(--vert); }
+.nejah-scope .points i:nth-child(3) { animation-delay: .3s; background: var(--orange); }
+.nejah-scope .meta { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--gris-clair); }
+.nejah-scope .moteur { font-size: .74rem; padding: 3px 9px; border-radius: 99px; font-weight: 700; }
+.nejah-scope .moteur.cloud { background: var(--blue-bg); color: var(--bleu); }
+.nejah-scope .moteur.local { background: var(--vert-pale); color: var(--vert); }
+.nejah-scope .moteur.secours { background: var(--orange-bg); color: var(--orange-fonce); }
+.nejah-scope .btn-lien { border: none; background: none; color: var(--bleu); font-size: .8rem; font-weight: 700; }
+.nejah-scope .justifications { display: grid; gap: 10px; margin-top: 12px; }
+.nejah-scope .carte {
+  border: 1px solid var(--gris-bleu); border-radius: 14px; padding: 12px 14px; background: linear-gradient(180deg, var(--card), var(--blanc));
+  border-inline-start: 5px solid var(--bleu);
+}
+.nejah-scope .carte.niveau-critique, .nejah-scope .carte.statut-depasse { border-inline-start-color: var(--orange); }
+.nejah-scope .carte.niveau-vigilance { border-inline-start-color: var(--jaune); }
+.nejah-scope .carte.niveau-conforme { border-inline-start-color: var(--vert); }
+.nejah-scope .carte header { display: flex; align-items: center; gap: 12px; }
+.nejah-scope .carte header > div:first-of-type { flex: 1; }
+.nejah-scope .carte-icone { font-size: 1.4rem; }
+.nejah-scope .carte h4 { margin: 0; font-size: .9rem; color: var(--bleu-nuit); }
+.nejah-scope .montant { margin: 2px 0 0; font-size: 1.15rem; font-weight: 700; color: var(--texte); }
+.nejah-scope .declencheur { margin: 2px 0 0; font-size: .78rem; color: var(--texte-doux); }
+.nejah-scope .organe { margin: 10px 0 0; font-size: .85rem; background: var(--fond); padding: 8px 10px; border-radius: 10px; }
+.nejah-scope .etat { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+.nejah-scope .etat-procedure_simplifiee, .nejah-scope .etat-conforme { background: var(--vert-pale); color: var(--vert); }
+.nejah-scope .etat-au_dessus { background: var(--blue-bg); color: var(--bleu); }
+.nejah-scope .etat-sous_le_seuil { background: var(--gris-bleu); color: var(--texte-doux); }
+.nejah-scope .etat-vigilance { background: var(--yellow-bg); color: #7a6a00; }
+.nejah-scope .etat-critique { background: var(--orange-bg); color: var(--orange); }
+.nejah-scope .date-echeance { text-align: center; background: var(--bleu-nuit); color: #fff; border-radius: 12px; padding: 6px 12px; }
+.nejah-scope .date-echeance strong { display: block; font-size: .95rem; }
+.nejah-scope .date-echeance small { font-size: .72rem; opacity: .85; }
+.nejah-scope .statut-depasse .date-echeance { background: var(--orange); }
+.nejah-scope .jauges { display: grid; gap: 7px; margin-top: 12px; }
+.nejah-scope .jauge { display: grid; grid-template-columns: 150px 1fr 70px; gap: 10px; align-items: center; font-size: .8rem; }
+.nejah-scope .jauge strong { text-align: end; }
+.nejah-scope .jauge-piste { height: 10px; background: var(--gris-bleu); border-radius: 99px; overflow: hidden; position: relative; }
+.nejah-scope .jauge-barre { height: 100%; border-radius: 99px; animation: remplissage 1s ease; transform-origin: left; }
+.nejah-scope[dir="rtl"] .jauge-barre { transform-origin: right; }
+.nejah-scope .j-avancement { background: linear-gradient(90deg, var(--vert), #4cbf6e); }
+.nejah-scope .j-delai { background: linear-gradient(90deg, var(--orange-fonce), var(--orange)); }
+.nejah-scope .j-projection { background: repeating-linear-gradient(45deg, var(--orange), var(--orange) 6px, #f28a64 6px, #f28a64 12px); }
+.nejah-scope .jauge-piste.plafond::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 66.6%; width: 2px; background: var(--bleu-nuit); }
+.nejah-scope .alerte-projection { margin: 10px 0 0; font-size: .85rem; font-weight: 700; color: var(--orange); }
+.nejah-scope .carte-pied { margin-top: 10px; }
+.nejah-scope .puces { display: flex; flex-wrap: wrap; gap: 6px; }
+.nejah-scope .puce { font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.nejah-scope .cat-reglementaire { background: var(--blue-bg); color: var(--bleu); }
+.nejah-scope .cat-contractuel { background: var(--vert-pale); color: var(--vert); }
+.nejah-scope .cat-interne_afi { background: var(--orange-bg); color: var(--orange); }
+.nejah-scope .cat-indicatif { background: var(--gris-bleu); color: var(--texte-doux); }
+.nejah-scope .puce.source { background: var(--bleu-nuit); color: #fff; }
+.nejah-scope .puce.verifier { background: var(--yellow-bg); color: #7a6a00; }
+.nejah-scope details { margin-top: 8px; font-size: .8rem; }
+.nejah-scope summary { cursor: pointer; color: var(--bleu); font-weight: 700; }
+.nejah-scope .formule { display: block; margin-top: 6px; background: var(--fond); padding: 8px 10px; border-radius: 8px; font-family: Consolas, monospace; font-size: .78rem; white-space: pre-wrap; direction: ltr; text-align: left; }
+.nejah-scope .avertissements { margin: 6px 0 0; padding-inline-start: 18px; color: var(--texte-doux); }
+.nejah-scope .pied { padding: 10px clamp(16px, 5vw, 72px) 14px; background: linear-gradient(180deg, transparent, var(--fond) 30%); }
+.nejah-scope .composer {
+  display: flex; align-items: flex-end; gap: 8px; background: var(--blanc); border: 1.5px solid var(--gris-clair);
+  border-radius: 20px; padding: 8px; box-shadow: var(--ombre); transition: border-color .2s;
+}
+.nejah-scope .composer:focus-within { border-color: var(--cyan); }
+.nejah-scope .composer textarea { flex: 1; border: none; outline: none; resize: none; font: inherit; padding: 9px 6px; max-height: 160px; background: transparent; field-sizing: content; }
+.nejah-scope .btn-micro, .nejah-scope .btn-envoyer { flex: none; width: 42px; height: 42px; border-radius: 50%; border: none; display: grid; place-items: center; font-size: 1.1rem; }
+.nejah-scope .btn-micro { background: var(--gris-bleu); }
+.nejah-scope .btn-micro.actif { background: var(--orange); color: #fff; }
+.nejah-scope .btn-envoyer { background: linear-gradient(135deg, var(--cyan), var(--bleu)); color: #fff; }
+.nejah-scope[dir="rtl"] .btn-envoyer { transform: scaleX(-1); }
+.nejah-scope .onde { width: 14px; height: 14px; border-radius: 50%; background: var(--blanc); animation: pulsation 1s infinite; }
+.nejah-scope .mention { text-align: center; font-size: .72rem; color: var(--texte-doux); margin: 8px 0 0; }
+.nejah-scope .pulse { animation: halo 1.6s infinite; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(4,180,227,.55); } 70% { box-shadow: 0 0 0 12px rgba(4,180,227,0); } 100% { box-shadow: 0 0 0 0 rgba(4,180,227,0); } }
+@keyframes apparition { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rebond { 0%, 80%, 100% { transform: scale(.6); opacity: .5; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes remplissage { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulsation { 0%, 100% { transform: scale(.8); } 50% { transform: scale(1.15); } }
+@media (max-width: 960px) {
+.nejah-scope .app { grid-template-columns: 1fr; }
+.nejah-scope .panneau {
+    position: fixed; inset-block: 0; inset-inline-start: 0; width: min(340px, 88vw); z-index: 10;
+    transform: translateX(-105%); transition: transform .3s ease; box-shadow: var(--ombre);
+  }
+.nejah-scope[dir="rtl"] .panneau { transform: translateX(105%); }
+.nejah-scope .menu-ouvert .panneau { transform: none !important; }
+.nejah-scope .btn-menu { display: block; }
+.nejah-scope .interrupteur span:last-child { display: none; }
+.nejah-scope .decret { display: none; }
+.nejah-scope .jauge { grid-template-columns: 110px 1fr 56px; }
+
+}
+@media (max-width: 520px) {
+.nejah-scope .barre { padding: 10px 12px; gap: 8px; }
+.nejah-scope .accueil h2 { font-size: 1.5rem; }
+.nejah-scope .bulle.user { max-width: 92%; }
+
+}
+.nejah-scope .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.nejah-scope .kpi { border-radius: 12px; padding: 10px; text-align: center; }
+.nejah-scope .kpi strong { display: block; font-size: 1.5rem; }
+.nejah-scope .kpi span { font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; }
+.nejah-scope .k-critique { background: var(--orange-bg); color: var(--orange); }
+.nejah-scope .k-vigilance { background: var(--yellow-bg); color: #7a6a00; }
+.nejah-scope .k-montant { background: var(--blue-bg); color: var(--bleu-nuit); }
+.nejah-scope .liste-marches { list-style: none; margin: 12px 0 6px; padding: 0; display: grid; gap: 6px; max-height: 340px; overflow-y: auto; }
+.nejah-scope .liste-marches li { display: grid; grid-template-columns: 10px 1fr auto; gap: 10px; align-items: start; padding: 8px 10px; background: var(--fond); border-radius: 10px; }
+.nejah-scope .lm-titre { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.nejah-scope .lm-titre span { font-size: .8rem; color: var(--texte-doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nejah-scope .liste-marches small { display: block; font-size: .76rem; color: var(--texte); margin-top: 2px; }
+.nejah-scope .liste-marches em { font-style: normal; font-weight: 700; font-size: .78rem; color: var(--bleu-nuit); white-space: nowrap; }
+.nejah-scope .pastille { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.nejah-scope .p-critique { background: var(--orange); box-shadow: 0 0 0 3px rgba(233,78,27,.2); }
+.nejah-scope .p-vigilance { background: #e6c800; }
+.nejah-scope .onglets { display: flex; gap: 4px; background: var(--gris-bleu); border-radius: 12px; padding: 3px; }
+.nejah-scope .onglets button { border: none; background: none; padding: 6px 12px; border-radius: 9px; font-weight: 700; font-size: .82rem; color: var(--texte-doux); white-space: nowrap; }
+.nejah-scope .onglets button.actif { background: var(--blanc); color: var(--bleu-nuit); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.nejah-scope .dg { flex: 1; overflow-y: auto; padding: 24px clamp(16px, 4vw, 48px) 40px; display: flex; flex-direction: column; gap: 18px; animation: apparition .4s ease; }
+.nejah-scope .dg-entete { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.nejah-scope .dg-entete h2 { margin: 0; color: var(--bleu-nuit); font-size: 1.45rem; }
+.nejah-scope .dg-aide { margin: 4px 0 0; font-size: .8rem; color: var(--texte-doux); }
+.nejah-scope .btn-synthese { display: flex; align-items: center; gap: 10px; border: none; border-radius: 99px; padding: 6px 18px 6px 6px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--bleu-nuit), var(--bleu) 60%, var(--cyan)); box-shadow: var(--ombre); transition: transform .2s; }
+.nejah-scope .btn-synthese:hover { transform: translateY(-1px); }
+.nejah-scope .btn-synthese img { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); object-fit: cover; }
+.nejah-scope .dg-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.nejah-scope .dg-kpi { background: var(--blanc); border: 1px solid var(--gris-bleu); border-radius: var(--rayon); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 4px 16px -12px rgba(23,89,139,.4); }
+.nejah-scope .dg-kpi strong { font-size: 1.7rem; color: var(--texte); line-height: 1.1; }
+.nejah-scope .dg-kpi span { font-size: .78rem; color: var(--texte-doux); }
+.nejah-scope .dg-kpi.kpi-critique { border-top: 4px solid var(--orange); }
+.nejah-scope .dg-kpi.kpi-critique span { color: #b33a10; font-weight: 700; }
+.nejah-scope .dg-kpi.kpi-vigilance { border-top: 4px solid #e6c800; }
+.nejah-scope .dg-kpi.kpi-vigilance span { color: #6b5d00; font-weight: 700; }
+.nejah-scope .dg-panneau { background: var(--blanc); border: 1px solid var(--gris-bleu); border-radius: var(--rayon); padding: 18px; }
+.nejah-scope .dg-panneau h3 { margin: 0; color: var(--bleu-nuit); font-size: 1rem; }
+.nejah-scope .dg-panneau h3 small { color: var(--texte-doux); font-weight: 400; }
+.nejah-scope .barres { display: grid; gap: 6px; margin-top: 14px; }
+.nejah-scope .barre-ligne { display: grid; grid-template-columns: minmax(160px, 300px) 1fr 40px; gap: 12px; align-items: center; padding: 3px 6px; border-radius: 8px; }
+.nejah-scope .barre-ligne.survol { background: var(--fond); }
+.nejah-scope .barre-ligne.vide { opacity: .45; }
+.nejah-scope .barre-libelle { font-size: .82rem; color: var(--texte); }
+.nejah-scope .barre-piste { position: relative; height: 16px; }
+.nejah-scope .barre-valeur { display: block; height: 100%; background: var(--bleu); border-start-end-radius: 4px; border-end-end-radius: 4px; transform-origin: left; animation: remplissage .8s ease; }
+.nejah-scope[dir="rtl"] .barre-valeur { transform-origin: right; }
+.nejah-scope .barre-valeur.neutre { background: #8c9aa6; }
+.nejah-scope .barre-nombre { font-size: .9rem; color: var(--texte); text-align: end; }
+.nejah-scope .infobulle { position: absolute; top: -30px; inset-inline-start: 0; background: var(--texte); color: #fff; font-size: .74rem; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.nejah-scope .dg-filtres { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.nejah-scope .dg-filtres h3 { margin-inline-end: auto; }
+.nejah-scope .puces-filtre { display: flex; gap: 6px; }
+.nejah-scope .puces-filtre button { border: 1px solid var(--gris-clair); background: var(--blanc); border-radius: 99px; padding: 5px 12px; font-size: .8rem; font-weight: 700; color: var(--texte-doux); }
+.nejah-scope .puces-filtre button.actif { background: var(--bleu-nuit); border-color: var(--bleu-nuit); color: #fff; }
+.nejah-scope .puces-filtre i { font-style: normal; }
+.nejah-scope .dg-recherche { border: 1px solid var(--gris-clair); border-radius: 10px; padding: 7px 12px; font: inherit; font-size: .85rem; min-width: 260px; outline: none; }
+.nejah-scope .dg-recherche:focus { border-color: var(--cyan); }
+.nejah-scope .dg-table-conteneur { overflow-x: auto; }
+.nejah-scope .dg-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.nejah-scope .dg-table th { text-align: start; font-size: .72rem; text-transform: uppercase; letter-spacing: .5px; color: var(--texte-doux); padding: 8px 10px; border-bottom: 2px solid var(--gris-bleu); white-space: nowrap; }
+.nejah-scope .dg-table td { padding: 10px; border-bottom: 1px solid var(--gris-bleu); vertical-align: top; }
+.nejah-scope .dg-table tbody tr { cursor: pointer; transition: background .15s; }
+.nejah-scope .dg-table tbody tr:hover, .nejah-scope .dg-table tbody tr:focus { background: var(--fond); outline: none; }
+.nejah-scope .dg-table .num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nejah-scope .dg-table .ref { font-weight: 700; color: var(--bleu-nuit); white-space: nowrap; }
+.nejah-scope .dg-table .objet { max-width: 280px; }
+.nejah-scope .dg-table .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nejah-scope .dg-table .alerte-cellule { max-width: 320px; color: var(--texte); }
+.nejah-scope .niveau-badge { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+.nejah-scope .niveau-badge i { font-style: normal; }
+.nejah-scope .nb-critique { background: var(--orange-bg); color: #b33a10; }
+.nejah-scope .nb-vigilance { background: var(--yellow-bg); color: #6b5d00; }
+.nejah-scope .nb-info { background: var(--blue-bg); color: var(--bleu); }
+.nejah-scope .nb-conforme { background: var(--vert-pale); color: var(--vert); }
+.nejah-scope .tiroir-fond { position: fixed; inset: 0; background: rgba(23,43,57,.35); z-index: 20; display: flex; justify-content: flex-end; animation: apparition .2s ease; }
+.nejah-scope .tiroir { width: min(520px, 100%); height: 100%; overflow-y: auto; background: var(--blanc); padding: 24px; position: relative; box-shadow: -10px 0 40px rgba(0,0,0,.15); }
+.nejah-scope .tiroir h2 { margin: 10px 0 4px; color: var(--bleu-nuit); }
+.nejah-scope .tiroir h3 { color: var(--bleu-nuit); font-size: .95rem; margin: 20px 0 10px; }
+.nejah-scope .tiroir-objet { color: var(--texte); line-height: 1.5; margin: 0; }
+.nejah-scope .tiroir-fermer { position: absolute; top: 14px; inset-inline-end: 14px; border: none; background: var(--gris-bleu); width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; }
+.nejah-scope .tiroir-infos { display: grid; grid-template-columns: 150px 1fr; gap: 8px 12px; margin: 16px 0 0; font-size: .85rem; }
+.nejah-scope .tiroir-infos dt { color: var(--texte-doux); }
+.nejah-scope .tiroir-infos dd { margin: 0; font-weight: 700; }
+.nejah-scope .tiroir .carte { margin-bottom: 10px; }
+.nejah-scope .alerte-message { margin: 0; font-size: .85rem; line-height: 1.5; display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+.nejah-scope .frise { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+.nejah-scope .frise::before { content: ""; position: absolute; top: 7px; inset-inline: 16%; height: 2px; background: var(--gris-clair); }
+.nejah-scope .frise li { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .8rem; position: relative; }
+.nejah-scope .frise-point { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--blanc); box-shadow: 0 0 0 2px var(--vert); background: var(--vert); }
+.nejah-scope .frise li.passee .frise-point { background: var(--orange); box-shadow: 0 0 0 2px var(--orange); }
+.nejah-scope .frise li.passee small { color: #b33a10; font-weight: 700; }
+@media (max-width: 960px) {
+.nejah-scope .onglets button { padding: 6px 8px; font-size: .75rem; }
+.nejah-scope .barre-ligne { grid-template-columns: 130px 1fr 32px; }
+.nejah-scope .dg-recherche { min-width: 0; width: 100%; }
+
+}
+@media (max-width: 520px) {
+.nejah-scope .onglets { order: 5; width: 100%; }
+.nejah-scope .onglets button { flex: 1; }
+.nejah-scope .barre { flex-wrap: wrap; }
+.nejah-scope .tiroir-infos { grid-template-columns: 1fr; gap: 2px; }
+.nejah-scope .tiroir-infos dd { margin-bottom: 8px; }
+
+}
+.nejah-scope .badge-demo { display: inline-block; margin-inline-start: 6px; font-size: .64rem; font-weight: 700; letter-spacing: .6px; padding: 2px 6px; border-radius: 5px; background: repeating-linear-gradient(135deg, var(--yellow-bg), var(--yellow-bg) 6px, #fff1a0 6px, #fff1a0 12px); color: #6b5d00; border: 1px dashed #c9b200; vertical-align: middle; }
+.nejah-scope .execution { margin-top: 18px; padding-top: 4px; border-top: 1px dashed var(--gris-clair); }
+.nejah-scope .execution h4 { margin: 16px 0 8px; font-size: .82rem; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .5px; }
+.nejah-scope .exec-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.nejah-scope .exec-dates > div { background: var(--fond); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.nejah-scope .exec-dates small { font-size: .72rem; color: var(--texte-doux); }
+.nejah-scope .exec-dates em { font-style: normal; font-size: .72rem; color: var(--bleu); }
+.nejah-scope .exec-dates .depasse { background: var(--orange-bg); }
+.nejah-scope .exec-dates .depasse strong { color: #b33a10; }
+.nejah-scope .j-financier { background: linear-gradient(90deg, var(--bleu), var(--cyan)); }
+.nejah-scope .exec-penalites { margin-top: 12px; background: var(--orange-bg); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.nejah-scope .exec-penalites strong { color: #b33a10; }
+.nejah-scope .exec-penalites small { color: var(--texte-doux); font-size: .74rem; }
+.nejah-scope .exec-os { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.nejah-scope .exec-os li { display: flex; flex-direction: column; background: var(--fond); border-radius: 10px; padding: 6px 10px; font-size: .78rem; border-inline-start: 4px solid var(--vert); }
+.nejah-scope .exec-os li.os-arret { border-inline-start-color: var(--orange); }
+.nejah-scope .exec-os li.os-reprise { border-inline-start-color: var(--cyan); }
+.nejah-scope .exec-os small { color: var(--texte-doux); }
+.nejah-scope .exec-table td.attente { color: #b33a10; font-weight: 700; }
+.nejah-scope .exec-table tbody tr { cursor: default; }
+.nejah-scope .exec-receptions { margin: 0; padding-inline-start: 18px; font-size: .84rem; }
+.nejah-scope .accueil-mascotte { height: clamp(200px, 34vh, 320px); width: auto; filter: drop-shadow(0 18px 22px rgba(23, 89, 139, .22)); animation: flotter 5s ease-in-out infinite; }
+.nejah-scope[dir="rtl"] .accueil-mascotte { transform: scaleX(-1); animation-name: flotter-rtl; }
+@keyframes flotter { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes flotter-rtl { 0%, 100% { transform: scaleX(-1) translateY(0); } 50% { transform: scaleX(-1) translateY(-8px); } }
+.nejah-scope .accueil .arcs { inset: 40px 0 auto; height: 300px; }
+@media (prefers-reduced-motion: reduce) {
+.nejah-scope .accueil-mascotte, .nejah-scope .pulse { animation: none; }
+ }
+.nejah-scope .suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--gris-clair); }
+.nejah-scope .suggestions-titre { width: 100%; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--texte-doux); }
+.nejah-scope .suggestion { border: 1.5px solid var(--cyan); background: var(--blue-bg); color: var(--bleu-nuit); border-radius: 14px; padding: 7px 12px; font-size: .82rem; text-align: start; line-height: 1.35; transition: background .2s, transform .2s; }
+.nejah-scope .suggestion:hover:not(:disabled) { background: var(--blue-bg); transform: translateY(-1px); }
+.nejah-scope .recommandation { margin-top: 8px; background: var(--blue-bg); border-radius: 10px; padding: 8px 10px; display: grid; gap: 8px; }
+.nejah-scope .recommandation p { margin: 0; font-size: .82rem; line-height: 1.45; }
+.nejah-scope .btn-demander { justify-self: start; display: inline-flex; align-items: center; gap: 8px; border: none; border-radius: 99px; padding: 4px 14px 4px 4px; font-size: .8rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--bleu), var(--cyan)); }
+.nejah-scope .btn-demander img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.nejah-scope .liste-marches small.reco-courte { color: var(--bleu-nuit); margin-top: 4px; }
+

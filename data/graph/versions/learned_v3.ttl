@@ -1,0 +1,9 @@
+@prefix ns1: <https://afi.nat.tn/ontologie#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns1:comparer skos:altLabel "a7sen"@aeb-Latn ;
+    ns1:libelleAppris "a7sen"@aeb-Latn .
+
+ns1:projet skos:altLabel "nkhadem"@aeb-Latn ;
+    ns1:libelleAppris "nkhadem"@aeb-Latn .
+

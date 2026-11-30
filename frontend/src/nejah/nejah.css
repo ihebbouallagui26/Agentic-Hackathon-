@@ -1,0 +1,131 @@
+/* Nejah dans l'Espace AFI : mêmes couleurs, polices, rayons et ombres que le reste de l'Espace AFI (clair et sombre). */
+.nejah-scope {
+  --bleu-nuit: #1F5FA6; --bleu: var(--blue); --bleu-moyen: #2F7FD0; --cyan: var(--cyan);
+  --vert: var(--green); --orange: var(--orange); --orange-fonce: #C9471A; --jaune: var(--yellow);
+  --gris-bleu: var(--line); --gris-clair: var(--line-2); --vert-pale: var(--green-bg);
+  --texte: var(--tx); --texte-doux: var(--tx2); --fond: var(--bg); --blanc: var(--card);
+  --ombre: var(--shadow); --rayon: var(--r);
+  --police: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+  --fond-titre: #1F5FA6;   /* fonds pleins sous texte blanc */
+  display: flex; flex-direction: column; height: 100vh; min-width: 0; background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  .nejah-scope { --bleu-nuit: #7DB8F2; }
+  .nejah-scope .nb-critique, .nejah-scope .etat-critique, .nejah-scope .k-critique, .nejah-scope .dg-kpi.kpi-critique span,
+  .nejah-scope .exec-dates .depasse strong, .nejah-scope .exec-penalites strong, .nejah-scope .exec-table td.attente,
+  .nejah-scope .frise li.passee small { color: #FF9466; }
+  .nejah-scope .nb-vigilance, .nejah-scope .etat-vigilance, .nejah-scope .k-vigilance, .nejah-scope .puce.verifier,
+  .nejah-scope .dg-kpi.kpi-vigilance span, .nejah-scope .badge-demo { color: #F5C842; }
+  .nejah-scope .bulle.erreur { color: #FF9C9C; }
+  .nejah-scope .accueil-mascotte { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45)); }
+}
+/* fonds pleins : gardent un bleu foncé lisible sous le texte blanc, dans les deux thèmes */
+.nejah-scope .date-echeance, .nejah-scope .puce.source, .nejah-scope .puces-filtre button.actif { background: var(--fond-titre); border-color: var(--fond-titre); }
+.nejah-scope .bulle.user { background: var(--grad); }
+.nejah-scope .btn-synthese, .nejah-scope .btn-envoyer, .nejah-scope .btn-demander { background: var(--grad); }
+
+/* L'écran de Nejah occupe toute la zone principale : la discussion défile, l'en-tête et la saisie restent visibles */
+main.nejah-on { padding: 0 !important; }
+.nejah-host { display: contents; }
+
+.nj-entete {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding: 22px 34px 16px; border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.nj-titre { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 380px; }
+.nj-titre h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.02em; color: var(--tx); }
+.nj-titre p { margin: 4px 0 0; color: var(--tx2); font-size: 13.5px; line-height: 1.45; max-width: 720px; }
+.nj-ava { flex: none; width: 48px; height: 48px; border-radius: 50%; padding: 2px; background: var(--grad); }
+.nj-ava img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--card); display: block; }
+.nj-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nejah-scope .langues { background: var(--card); border: 1px solid var(--line-2); }
+.nejah-scope .langues button.actif { background: var(--blue-bg); color: var(--blue); box-shadow: none; }
+.nejah-scope .bandeau-confidentiel { background: var(--green); }
+
+.nejah-scope .fil { padding: 26px clamp(16px, 4vw, 48px) 12px; }
+.nejah-scope .dg { padding: 22px 34px 40px; }
+.nejah-scope .pied { padding: 10px clamp(16px, 4vw, 48px) 14px; background: linear-gradient(180deg, transparent, var(--bg) 30%); }
+.nejah-scope .accueil { width: min(980px, 100%); padding-top: 4px; }
+.nejah-scope .accueil-mascotte { height: clamp(150px, 26vh, 250px); }
+.nejah-scope .accueil h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--tx); }
+
+/* Les trois assistants de Nejah, présentés en cartes comme dans l'Espace AFI */
+.nj-assistants { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; text-align: start; }
+.nj-assistants .assistant { background: var(--card); border-color: var(--line); border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); }
+.nj-assistants .assistant:nth-child(1) .assistant-icone { background: var(--blue-bg); }
+.nj-assistants .assistant:nth-child(2) .assistant-icone { background: var(--green-bg); }
+.nj-assistants .assistant:nth-child(3) .assistant-icone { background: var(--orange-bg); }
+.nj-assistants .assistant strong { color: var(--tx); }
+.nj-assistants .accueil-exemples { grid-column: 1 / -1; margin-top: 0; }
+.nejah-scope .exemple { background: var(--bg); color: var(--tx); }
+.nejah-scope .exemple:hover:not(:disabled) { background: var(--blue-bg); }
+
+.nejah-scope .composer { background: var(--card); color: var(--tx); }
+.nejah-scope .composer textarea { color: var(--tx); }
+.nejah-scope .btn-micro { color: var(--tx); }
+.nejah-scope .tiroir { background: var(--card); color: var(--tx); }
+.nejah-scope .tiroir-fermer { color: var(--tx); }
+.nejah-scope .dg-recherche { background: var(--card); color: var(--tx); }
+.nejah-scope .puces-filtre button:not(.actif) { background: var(--card); }
+
+@media (max-width: 860px) {
+  .nj-entete { padding: 16px 16px 12px; }
+  .nejah-scope .dg { padding: 18px 16px 40px; }
+  .nj-titre h1 { font-size: 20px; }
+  .nejah-scope .interrupteur span:last-child { display: none; }
+}
+
+/* Dictée vocale : état de l'écoute et messages d'aide au-dessus de la saisie */
+.nejah-scope .etat-voix { display: flex; align-items: center; gap: 10px; margin: 0 auto 8px; width: fit-content; max-width: 100%;
+  padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+  font-size: 13px; color: var(--tx2); animation: apparition .25s ease; }
+.nejah-scope .etat-voix.probleme { background: var(--orange-bg); border-color: transparent; color: var(--tx); border-radius: 14px; }
+.nejah-scope .onde-rouge { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulsation 1s infinite; flex: none; }
+
+/* Contrôle de document : bouton 📎 et lien vers le document d'essai */
+.nejah-scope .btn-doc { font-size: 1.05rem; }
+.nj-essai { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--blue); text-decoration: none; border-bottom: 1px dashed currentColor; }
+.nj-essai:hover { color: var(--cyan); }
+
+/* langue du micro (comme Dalila) */
+.nejah-scope .composer .langue-micro { flex: none; max-width: 92px; height: 36px; padding: 0 6px; border-radius: 10px;
+  border: 1px solid var(--line, #d7dee6); background: var(--card, #fff); color: var(--tx, #14263a); font: 600 12.5px inherit; cursor: pointer; }
+.nejah-scope .composer .langue-micro:disabled { opacity: .55; cursor: default; }
+@media (max-width: 560px) { .nejah-scope .composer .langue-micro { max-width: 70px; font-size: 12px; } }
+
+/* ---------- voix comme Dalila : barre d'enregistrement façon Messenger, ⇄, 🔊, bulle vocale ---------- */
+.nejah-scope .composer { position: relative; }
+.nejah-scope .composer.enregistrement > :not(.recbar) { visibility: hidden; }
+.nejah-scope .recbar { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 6px;
+  border-radius: inherit; background: var(--card, #fff); }
+.nejah-scope .rb-annuler, .nejah-scope .rb-envoyer { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border: 0;
+  border-radius: 13px; cursor: pointer; font-size: 17px; transition: background .15s, transform .15s; }
+.nejah-scope .rb-annuler { background: rgba(233,78,27,.12); color: #E94E1B; }
+.nejah-scope .rb-annuler:hover { background: rgba(233,78,27,.22); }
+.nejah-scope .rb-envoyer { background: linear-gradient(135deg, #0A6FA9, #17598B); color: #fff; box-shadow: 0 6px 18px rgba(23,89,139,.4); }
+.nejah-scope .rb-envoyer:hover { transform: translateY(-1px); }
+.nejah-scope .rb-pilule { flex: 1; min-width: 0; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 999px;
+  background: linear-gradient(135deg, #0A6FA9, #17598B); box-shadow: 0 6px 18px rgba(23,89,139,.35); color: #fff; }
+.nejah-scope .rb-point { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #fff; animation: njBlink 1s ease-in-out infinite; }
+@keyframes njBlink { 50% { opacity: .25; } }
+.nejah-scope .rb-onde { flex: 1; min-width: 0; height: 26px; display: block; }
+.nejah-scope .rb-temps { flex: none; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.2); }
+.nejah-scope .rb-occupe { flex: 1; font-size: 13px; font-weight: 600; }
+.nejah-scope .composer.rb-attente .rb-point { animation-duration: .6s; }
+.nejah-scope .composer.rb-attente .rb-annuler, .nejah-scope .composer.rb-attente .rb-envoyer { opacity: .4; pointer-events: none; }
+.nejah-scope .btn-continu { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 0; background: transparent; cursor: pointer;
+  font-size: 16px; color: var(--tx3, #6b7c8e); transition: background .15s, color .15s; }
+.nejah-scope .btn-continu:hover { background: var(--gris-bleu, #eef2f6); color: var(--tx, #14263a); }
+.nejah-scope .btn-continu.actif { background: rgba(10,111,169,.14); color: #0A6FA9; }
+.nejah-scope .btn-voix { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line, #d7dee6); background: var(--card, #fff);
+  cursor: pointer; font-size: 16px; }
+.nejah-scope .btn-voix.actif { background: rgba(10,111,169,.12); border-color: rgba(10,111,169,.4); }
+.nejah-scope .etat-voix.parle { background: rgba(10,111,169,.1); border-color: rgba(10,111,169,.3); }
+.nejah-scope .bulle.user.voix { min-width: 210px; }
+.nejah-scope .vclip { display: flex; align-items: center; gap: 8px; padding: 6px 10px; margin: -2px -4px 6px; border-radius: 999px; background: rgba(255,255,255,.18); }
+.nejah-scope .vbarres { flex: 1; height: 22px; display: flex; align-items: center; gap: 2px; }
+.nejah-scope .vbarres i { flex: 1; min-width: 2px; max-width: 4px; border-radius: 2px; background: currentColor; opacity: .9; }
+.nejah-scope .vduree { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.nejah-scope .voix-tag { display: block; font-size: 11px; font-weight: 600; opacity: .85; margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .nejah-scope .rb-point { animation: none; } }

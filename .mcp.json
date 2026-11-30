@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "r3f-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "r3f-mcp-server",
+        "--port",
+        "3333"
+      ],
+      "env": {}
+    }
+  }
+}

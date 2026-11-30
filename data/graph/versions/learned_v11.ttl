@@ -1,0 +1,9 @@
+@prefix ns1: <https://afi.nat.tn/ontologie#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns1:Lot skos:altLabel "ارضا"@aeb ;
+    ns1:libelleAppris "ارضا"@aeb .
+
+ns1:ZoneIndustrielle skos:altLabel "المناطق"@ar ;
+    ns1:libelleAppris "المناطق"@ar .
+

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dalila, la conseillère de l'Agence Foncière Industrielle : trouvez le terrain industriel adapté à votre projet, en 8 langues.">
+<title>Dalila — Agence Foncière Industrielle</title>
+<link rel="icon" href="/static/img/dalila.png">
+<!-- Polices proches de la charte AFI : Montserrat (titres), Source Sans 3 (textes), Noto Kufi Arabic (arabe, proche du Koufi de la charte) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Tests automatisés uniquement (?headless) : un onglet en arrière-plan gèle requestAnimationFrame ; on le remplace par une minuterie -->
+<script>if (/[?&]headless\b/.test(location.search)) { window.requestAnimationFrame = function (cb) { return setTimeout(function () { cb(performance.now()); }, 16); }; window.cancelAnimationFrame = clearTimeout; }</script>
+<!-- La carte historique (static/app.js) charge sa maquette 3D (static/lot3d.js) avec ces noms de modules -->
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<!-- #root ne crée pas de boîte : les pages historiques gardent leur mise en page (body en colonne, carte = hauteur restante) -->
+<style>#root { display: contents; }</style>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

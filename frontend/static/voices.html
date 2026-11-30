@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voix tunisiennes — comparaison</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --blue:#0A6FA9; --orange:#E94E1B; --green:#008D36; --bg:#F4F7FA; --panel:#fff; --text:#14263A; --muted:#5B6B7C; --line:#E1E8EF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E1824; --panel:#142231; --text:#E7EEF5; --muted:#9AABBD; --line:#24384C; } }
+:root[data-theme="dark"] { --bg:#0E1824; --panel:#142231; --text:#E7EEF5; --muted:#9AABBD; --line:#24384C; }
+body { margin:0; font-family: Arial, sans-serif; background:var(--bg); color:var(--text); }
+main { max-width:860px; margin:0 auto; padding:20px 16px 40px; }
+h1 { color:var(--blue); font-size:22px; }
+.text { font-family:"Noto Kufi Arabic", Arial, sans-serif; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; line-height:1.9; }
+.grid { display:grid; gap:12px; margin-top:16px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns: 1fr; gap:8px; }
+.card b { color:var(--blue); }
+.card .meta { font-size:12px; color:var(--muted); }
+.tag { display:inline-block; font-size:11px; border-radius:999px; padding:1px 8px; margin-inline-start:6px; border:1px solid var(--line); }
+.fast { color:var(--green); border-color:var(--green); } .slow { color:var(--orange); border-color:var(--orange); }
+audio { width:100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quelle voix tunisienne pour Dalila ?</h1>
+  <p>Même phrase, lue par chaque voix. Écoutez et choisissez celle qui sonne le plus « vraiment tunisien » et professionnel.</p>
+  <div class="text" dir="rtl" lang="ar">عسلامة، أنا دليلة من الوكالة العقارية الصناعية. لقيتلك خمسة قطع قريبة من البور، أرخص وحدة في راس المرج بالمنستير، بسبعين دينار المتر. تحب نحضّرلك مطلب الاقتناء؟</div>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+const S = [
+  ["1_azure_ar-TN-HediNeural.mp3", "A — Azure Hedi (homme)", "Voix ar-TN de Microsoft", "fast", "≈ 1 s"],
+  ["1_azure_ar-TN-ReemNeural.mp3", "B — Azure Reem (femme, actuelle)", "Voix ar-TN de Microsoft", "fast", "≈ 1 s"],
+  ["2_gemini_gemini-3.8-flash-tts_Charon.wav", "C — Gemini 3.8 TTS · Charon (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 7 s"],
+  ["2_gemini_gemini-3.8-flash-tts_Orus.wav", "D — Gemini 3.8 TTS · Orus (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 6 s"],
+  ["2_gemini_gemini-3.1-flash-tts-preview_Charon.wav", "E — Gemini 3.1 TTS · Charon (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 7 s"],
+  ["2_gemini_gemini-3.1-flash-tts-preview_Orus.wav", "F — Gemini 3.1 TTS · Orus (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 7 s"],
+  ["2_gemini_gemini-2.5-flash-preview-tts_Charon.wav", "G — Gemini 2.5 TTS · Charon (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 9 s"],
+  ["2_gemini_gemini-2.5-flash-preview-tts_Orus.wav", "H — Gemini 2.5 TTS · Orus (homme)", "Consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+  ["4_gemini_femme_Kore.wav", "I — Gemini 3.8 TTS · Kore (femme)", "Ferme et claire · consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+  ["4_gemini_femme_Aoede.wav", "J — Gemini 3.8 TTS · Aoede (femme)", "Légère et naturelle · consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+  ["4_gemini_femme_Leda.wav", "K — Gemini 3.8 TTS · Leda (femme)", "Jeune et posée · consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+  ["4_gemini_femme_Zephyr.wav", "L — Gemini 3.8 TTS · Zephyr (femme)", "Lumineuse · consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+  ["4_gemini_femme_Despina.wav", "M — Gemini 3.8 TTS · Despina (femme)", "Douce · consigne : derja, accent de Tunis", "slow", "≈ 9 s"],
+  ["4_gemini_femme_Sulafat.wav", "N — Gemini 3.1 TTS · Sulafat (femme)", "Chaleureuse · consigne : derja, accent de Tunis", "slow", "≈ 8 s"],
+];
+document.getElementById("grid").innerHTML = S.map(([f, t, d, cls, ms]) =>
+  `<div class="card"><div><b>${t}</b><span class="tag ${cls}">${ms}</span><div class="meta">${d}</div></div>
+   <audio controls preload="none" src="/static/voice_samples/${f}"></audio></div>`).join("");
+</script>
+</body>
+</html>

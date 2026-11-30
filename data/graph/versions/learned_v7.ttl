@@ -1,0 +1,22 @@
+@prefix ns1: <https://afi.nat.tn/ontologie#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns1:agroalimentaire skos:altLabel "لتصبير"@ar ;
+    ns1:libelleAppris "لتصبير"@ar .
+
+ns1:besoin_document skos:altLabel "يحب"@aeb ;
+    ns1:libelleAppris "يحب"@aeb .
+
+ns1:besoin_pret skos:altLabel "يعطيني"@aeb ;
+    ns1:libelleAppris "يعطيني"@aeb .
+
+ns1:comparer skos:altLabel "a7sen"@aeb-Latn ;
+    ns1:libelleAppris "a7sen"@aeb-Latn .
+
+ns1:projet skos:altLabel "ka3ba"@aeb-Latn,
+        "nkhadem"@aeb-Latn,
+        "لدي"@ar ;
+    ns1:libelleAppris "ka3ba"@aeb-Latn,
+        "nkhadem"@aeb-Latn,
+        "لدي"@ar .
+

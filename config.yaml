@@ -1,0 +1,124 @@
+# Configuration de l'agent Dalila — tout réglage est ici, jamais dans le code (BNF10).
+# Les clés d'API sont lues dans les variables d'environnement (.env), jamais dans ce fichier (BNF9).
+
+app:
+  name: "Dalila — Agent IA AFI"
+  max_message_chars: 500          # F01 : 500 caractères au plus
+  max_history: 20                 # 20 messages au plus
+  response_budget_s: 35           # BNF2
+  contact: "Agence Foncière Industrielle (AFI) — 9 et 13 rue Chott Mariem, Montplaisir, 1002 Tunis Belvédère — Tél. +216 71 124 260 — www.afi.nat.tn"
+
+auth:
+  # Connexion des clients avec leur compte Google (OpenID Connect). Identifiant client OAuth « Application Web »
+  # créé dans la console Google Cloud (origine autorisée : http://localhost:8000). Public, ce n'est pas un secret.
+  google_client_id: "375920525200-bhft2taro2477jfcned9e36touofueip.apps.googleusercontent.com"
+
+database:
+  # SQLite de démonstration (copie anonymisée). Pour MariaDB : mysql+pymysql://user:pass@host/afi
+  url: "sqlite:///data/afi.db"
+  agent_store: "data/agent.db"    # journal, avis, apprentissage, état des URL
+
+languages:
+  # Langues actives (l'administrateur peut en couper une sans toucher au code)
+  active: [tn, fr, en, ar, dz, ly, de, tr]
+  default: fr
+
+engines:
+  llm:
+    provider: gemini              # gemini | ollama | none
+    # Ordre d'essai, mesuré le 28/11/2026 : 3.5-flash-lite répond en 1,5 à 2 s. Le principal est retenté une fois
+    # après une saturation passagère (429/503), puis 3.1-flash-lite prend le relais.
+    # Retirés : gemini-flash-lite-latest (alias du même modèle 3.5-flash-lite, donc pas un vrai secours)
+    # et gemini-3.8-flash (503 « forte demande » et délais dépassés lors des mesures).
+    gemini_models: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+    primary_retries: 1
+    per_model_timeout_s: 12
+    ollama_url: "http://localhost:11434"
+    ollama_model: "qwen2.5:7b"
+    timeout_s: 20
+    temperature: 0.2
+    use_for_understanding: true   # aide à la compréhension quand les règles hésitent
+    use_for_polish: false         # reformulation libre des réponses calculées (désactivée : exactitude)
+  embeddings:
+    provider: tfidf               # tfidf (local, gratuit) | gemini
+    gemini_model: "gemini-embedding-001"
+  speech:
+    stt_provider: azure           # azure | browser
+    tts_provider: azure           # azure | browser
+    azure_region_env: AZURE_SPEECH_REGION
+    keep_audio: false             # BNF8 : audio non conservé par défaut
+    # Seconde lecture par Gemini quand Azure doute du tounsi : la darja mêlée de français (« نحب terrain في Sfax »)
+    # est mal transcrite par ar-TN (« نحن teen facebooks »). Gemini écrit le tounsi en lettres arabes et le
+    # français en lettres latines. Si Gemini ne répond pas, la transcription d'Azure est gardée.
+    gemini_stt: true
+    gemini_stt_models: ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
+    gemini_stt_timeout_s: 7
+    stt_locales: {tn: ar-TN, fr: fr-FR, en: en-US, ar: ar-SA, dz: ar-DZ, ly: ar-LY, de: de-DE, tr: tr-TR}
+    # Moteur de lecture par langue : les dialectes passent par Gemini TTS (consigne d'accent),
+    # les autres par Azure (plus rapide). Repli automatique sur Azure si Gemini échoue ou tarde.
+    tts_by_lang: {tn: gemini, dz: gemini, ly: gemini}
+    # Voix choisie par l'équipe (comparaison du 27/11/2026, page /voix, échantillon N) :
+    # Sulafat (féminine, chaleureuse) avec le modèle Gemini 3.1 TTS. Le modèle compte autant que
+    # la voix : on garde 3.1 en premier pour retrouver exactement ce rendu.
+    gemini_tts_models: ["gemini-3.1-flash-tts-preview", "gemini-3.8-flash-tts", "gemini-2.5-flash-preview-tts"]
+    gemini_tts_voice: Sulafat         # autres féminines : Kore, Aoede, Leda, Zephyr, Despina ; masculines : Charon, Orus
+    gemini_tts_timeout_s: 15
+    # Consigne d'accent au format « notes de mise en scène » : Gemini l'applique sans la lire.
+    # (L'ancienne consigne « Lis ce texte en dialecte tunisien… » était prononcée en français avant la réponse.)
+    gemini_tts_style:
+      tn: "# AUDIO PROFILE\nWarm, professional female advisor of the AFI (Tunisian industrial land agency), speaking on the phone.\n# DIRECTOR'S NOTES\nNative Tunisian Derja with a Tunis accent, never Modern Standard Arabic; numbers in Tunisian; natural pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+      dz: "# AUDIO PROFILE\nWarm, professional female advisor.\n# DIRECTOR'S NOTES\nNative Algerian Darja with an Algiers accent; natural pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+      ly: "# AUDIO PROFILE\nWarm, professional female advisor.\n# DIRECTOR'S NOTES\nNative Libyan Arabic with a Tripoli accent; natural pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+    tts_voices:
+      tn: ar-TN-ReemNeural          # repli si Gemini est indisponible : voix féminine aussi
+      fr: fr-FR-DeniseNeural
+      en: en-US-JennyNeural
+      ar: ar-SA-ZariyahNeural
+      dz: ar-DZ-AminaNeural
+      ly: ar-LY-ImanNeural
+      de: de-DE-KatjaNeural
+      tr: tr-TR-EmelNeural
+    # Profil « homme » (Nejah, agent marchés publics) : remplace la voix de Dalila, langue par langue.
+    voix_homme:
+      gemini_tts_voice: Charon
+      gemini_tts_style:
+        tn: "# AUDIO PROFILE\nCalm, precise male public-procurement advisor of the AFI (Tunisian industrial land agency), briefing a manager.\n# DIRECTOR'S NOTES\nNative Tunisian Derja with a Tunis accent, never Modern Standard Arabic; numbers in Tunisian; measured pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+        dz: "# AUDIO PROFILE\nCalm, precise male advisor.\n# DIRECTOR'S NOTES\nNative Algerian Darja with an Algiers accent; measured pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+        ly: "# AUDIO PROFILE\nCalm, precise male advisor.\n# DIRECTOR'S NOTES\nNative Libyan Arabic with a Tripoli accent; measured pace.\n# TRANSCRIPT (speak only this, word for word)\n"
+      tts_voices:
+        tn: ar-TN-HediNeural
+        fr: fr-FR-HenriNeural
+        en: en-US-GuyNeural
+        ar: ar-SA-HamedNeural
+        dz: ar-DZ-IsmaelNeural
+        ly: ar-LY-OmarNeural
+        de: de-DE-ConradNeural
+        tr: tr-TR-AhmetNeural
+
+sources:
+  refresh_days: 7                 # BNF14 : lecture au moins hebdomadaire
+  timeout_s: 15
+  max_chars_per_source: 20000
+  # BF14 : ajouter une URL ici suffit — aucune modification du code.
+  urls:
+    - {name: tia, url: "https://www.tia.gov.tn/fr", organisme: TIA}
+    - {name: apii, url: "http://www.tunisieindustrie.nat.tn/fr/home.asp", organisme: APII}
+    - {name: apia, url: "https://www.apia.com.tn", organisme: APIA}
+    - {name: sicad, url: "http://www.sicad.gov.tn/Fr/", organisme: SICAD}
+    - {name: afi_services, url: "https://www.afi.nat.tn/fr/nos-services/", organisme: AFI}
+    # Page de démonstration piégée (BNF14) : à retirer en production
+    - {name: demo_piege, url: "http://127.0.0.1:8000/static/demo/page-piegee.html", organisme: DEMO}
+  # Sites cités sans lecture automatique (captcha) : rôle et lien seulement
+  cited_only:
+    - {organisme: AFI, url: "https://www.afi.nat.tn", role: "Foncier industriel, zones et lots"}
+    - {organisme: INS, url: "https://www.ins.tn", role: "Statistiques nationales"}
+
+learning:
+  min_distinct_sessions: 3        # BNF18 : un ajout exige plusieurs conversations distinctes
+  min_confidence_publish: 0.6
+  run_every_n_logs: 5             # lance la boucle d'apprentissage tous les N messages
+  forbid_numbers_in_learned_labels: true
+
+security:
+  admin_token_env: DALILA_ADMIN_TOKEN
+  cors_origins: ["*"]

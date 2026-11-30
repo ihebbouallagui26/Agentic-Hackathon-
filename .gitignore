@@ -1,0 +1,32 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/agent.db
+data/cache/
+data/graph/learned*.ttl
+.pytest_cache/
+frontend/static/uploads/
+
+# versions importées depuis l'Espace AFI (données de la carte)
+data/afi_2*.db
+data/afi_tmp*.db
+data/afi_active.txt
+
+# application React
+frontend/node_modules/
+frontend/dist/
+
+# base locale de Nejah (agent marchés publics)
+data/nejah/*
+
+
+# demandes déposées par les clients (données personnelles)
+data/demandes/
+
+# outils locaux
+.claude/settings.local.json
+
+# données internes de l'AFI (non publiées)
+data/afi.db
+data/nejah/import/

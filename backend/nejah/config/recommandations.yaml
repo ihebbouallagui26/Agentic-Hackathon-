@@ -1,0 +1,73 @@
+# Recommandations associées aux alertes et étapes suivantes proposées par Nejah.
+# Ce sont des PROPOSITIONS d'action à valider par les responsables : Nejah ne décide jamais.
+# Ajouter une recommandation = ajouter une entrée ici, sans modifier le code.
+# {reference} est remplacé par la référence du marché.
+
+alertes:
+  validite_expiree:
+    texte: "Demander par écrit au titulaire la prorogation de la validité de son offre avant toute signature ; à défaut d'accord, saisir le service juridique."
+    question: "Prépare un projet de courrier demandant au titulaire du marché {reference} la prorogation de la validité de son offre."
+  validite_proche:
+    texte: "Programmer la signature avant l'échéance de validité ou anticiper une demande de prorogation."
+    question: "Quelles sont les étapes restantes avant la signature du marché {reference} et dans quels délais ?"
+  rapport_en_retard:
+    texte: "Relancer la commission d'évaluation et fixer une date de remise du rapport ; vérifier l'impact sur la validité des offres."
+    question: "Prépare une note de relance de la commission d'évaluation pour le marché {reference}."
+  avis_commission_en_retard:
+    texte: "Vérifier que le dossier transmis est complet, puis relancer le secrétariat de la commission de contrôle."
+    question: "Quelles pièces doit contenir le dossier transmis à la commission de contrôle pour le marché {reference} ?"
+  signature_en_attente:
+    texte: "Identifier le blocage (pièces du titulaire, garantie définitive, visa) et fixer une date de signature."
+    question: "Quelles pièces et garanties sont nécessaires pour signer le marché {reference} ?"
+  retard_execution:
+    texte: "Demander au titulaire un planning de rattrapage et tenir une réunion de chantier ; documenter les causes du retard."
+    question: "Prépare un projet de mise en demeure du titulaire du marché {reference} pour retard d'exécution."
+  delai_depasse:
+    texte: "Constater le retard par écrit et faire valider le calcul des pénalités par le service habilité, selon le marché et le CCAG."
+    question: "Détaille le calcul des pénalités de retard du marché {reference} et la procédure pour les appliquer."
+  arret_en_cours:
+    texte: "Vérifier que la cause de l'arrêt est levée et préparer l'ordre de service de reprise."
+    question: "Prépare un projet d'ordre de service de reprise pour le marché {reference}."
+  decompte_en_retard:
+    texte: "Traiter le décompte en attente pour éviter les intérêts moratoires (art. 101 à 103)."
+    question: "Quels sont les délais de constatation, de mandatement et de paiement du décompte en attente du marché {reference} ?"
+  reglement_definitif_en_retard:
+    texte: "Constituer sans délai le dossier de règlement définitif et le soumettre à la commission de contrôle compétente."
+    question: "Quelles pièces composent le dossier de règlement définitif du marché {reference} ?"
+  reglement_definitif_proche:
+    texte: "Préparer le dossier de règlement définitif avant l'échéance de 90 jours."
+    question: "Quelles pièces composent le dossier de règlement définitif du marché {reference} ?"
+  ouverture_imminente:
+    texte: "Vérifier la convocation des membres de la commission d'ouverture et la préparation de la séance."
+    question: "Prépare la liste de contrôle de la séance d'ouverture des offres du marché {reference}."
+
+# Étapes suivantes proposées après une réponse, selon les outils utilisés (repli si le moteur d'IA n'en propose pas).
+apres_outil:
+  verifier_procedure:
+    fr: ["Quelles pièces doit contenir le dossier de consultation ?", "Calcule les délais clés de cette procédure.", "Prépare un projet d'avis de consultation."]
+    ar: ["ما هي الوثائق المكونة لملف الاستشارة؟", "احسب الآجال الأساسية لهذا الإجراء.", "حضّر مشروع إعلان استشارة."]
+    en: ["Which documents must the tender file contain?", "Compute the key deadlines of this procedure.", "Draft the consultation notice."]
+  marches_critiques:
+    fr: ["Prépare un courrier de demande de prorogation de validité pour le marché le plus critique.", "Quels marchés approuvés par le CA restent à signer ?", "Résume la situation en 5 points pour la Direction Générale."]
+    ar: ["حضّر مراسلة لطلب تمديد صلوحية العرض للصفقة الأكثر حرجا.", "ما هي الصفقات المصادق عليها التي لم تمض بعد؟", "لخّص الوضعية في 5 نقاط للإدارة العامة."]
+    en: ["Draft a bid-validity extension request for the most critical contract.", "Which Board-approved contracts are still unsigned?", "Summarise the situation in 5 points for General Management."]
+  tableau_de_bord:
+    fr: ["Présente les marchés les plus critiques.", "Pourquoi le taux d'infructuosité est-il élevé ?", "Quels marchés ouvrent leurs offres cette semaine ?"]
+    ar: ["قدّم الصفقات الأكثر حرجا.", "لماذا نسبة عدم الإثمار مرتفعة؟", "ما هي الصفقات التي تفتح عروضها هذا الأسبوع؟"]
+    en: ["Show the most critical contracts.", "Why is the unsuccessful rate high?", "Which contracts open bids this week?"]
+  analyser_avancement:
+    fr: ["Calcule les pénalités si le retard se confirme.", "Prépare un projet de mise en demeure du titulaire.", "Quelles mesures de rattrapage proposer ?"]
+    ar: ["احسب غرامات التأخير إذا تأكد التأخير.", "حضّر مشروع تنبيه لصاحب الصفقة.", "ما هي إجراءات التدارك المقترحة؟"]
+    en: ["Compute penalties if the delay is confirmed.", "Draft a formal notice to the contractor.", "Which catch-up measures should be proposed?"]
+  calculer_penalites:
+    fr: ["Quelle est la procédure pour appliquer ces pénalités ?", "Prépare un courrier de notification des pénalités.", "Le titulaire peut-il demander une exonération ?"]
+    ar: ["ما هي إجراءات تطبيق هذه الغرامات؟", "حضّر مراسلة لإعلام صاحب الصفقة بالغرامات.", "هل يمكن لصاحب الصفقة طلب الإعفاء؟"]
+    en: ["What is the procedure to apply these penalties?", "Draft a penalty notification letter.", "Can the contractor request an exemption?"]
+  detail_marche:
+    fr: ["Quelles sont les prochaines étapes pour ce marché ?", "Prépare une fiche de synthèse de ce marché.", "Quels risques pour ce marché dans les 30 prochains jours ?"]
+    ar: ["ما هي الخطوات القادمة لهذه الصفقة؟", "حضّر بطاقة ملخصة لهذه الصفقة.", "ما هي المخاطر خلال 30 يوما القادمة؟"]
+    en: ["What are the next steps for this contract?", "Prepare a summary sheet for this contract.", "What risks in the next 30 days?"]
+  calculer_echeance:
+    fr: ["Quelles autres échéances suivent celle-ci ?", "Que se passe-t-il si ce délai est dépassé ?"]
+    ar: ["ما هي الآجال التي تلي هذا الأجل؟", "ماذا يحدث إذا تم تجاوز هذا الأجل؟"]
+    en: ["Which deadlines follow this one?", "What happens if this deadline is missed?"]
